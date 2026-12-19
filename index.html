@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>α 音乐 · 深度专注/助眠音乐的原理 — 交互式图解</title>
+<meta name="description" content="从 860 亿个神经元到一条三角函数：交互式拆解 α 波音乐（双耳差频）的原理，内含可发声的双耳差频发生器。">
+<style>
+:root{
+  --paper:#f7f4ec; --paper-2:#fffdf6; --ink:#23201b; --ink-2:#5d574c; --ink-3:#8f887a;
+  --orange:#d9772f; --orange-2:#fdf3e3; --blue:#4a90b8; --teal:#3d9c8c;
+  --line:#d9d2c2; --card:#fffdf6;
+  --kai:"Kaiti SC","KaiTi","STKaiti","BiauKai","DFKai-SB",serif;
+  --song:"Songti SC","SimSun","STSong",serif;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--kai);font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(217,119,47,.25)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
+.progress i{display:block;height:100%;width:0;background:var(--orange)}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:16px;padding:9px 22px;background:rgba(247,244,236,.88);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink)}
+.logo{font-family:var(--kai);font-weight:700;font-size:19px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo b{color:var(--orange);font-size:22px}
+.navlinks{display:flex;gap:3px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{flex:0 0 auto;text-decoration:none;color:var(--ink-2);font-size:13.5px;padding:4px 9px;border-radius:12px 5px 13px 6px/6px 13px 5px 12px;border:1.3px solid transparent;white-space:nowrap;font-family:var(--sans)}
+.navlinks a b{color:var(--orange);font-family:var(--serif);font-style:italic;margin-right:3px}
+.navlinks a:hover{border-color:var(--ink);color:var(--ink)}
+.navlinks a.on{border-color:var(--orange);color:var(--orange)}
+@media(max-width:900px){.navlinks a span{display:none}}
+#hero{min-height:96vh;display:grid;place-items:center;padding:120px 22px 70px;position:relative}
+.hero-inner{max-width:900px;width:100%;animation:fadeUp 1s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.kicker{display:inline-block;font-size:15px;color:var(--ink-2);border:1.4px solid var(--ink);padding:3px 16px;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(-1.2deg);background:var(--paper-2)}
+h1{font-size:clamp(34px,5.4vw,66px);line-height:1.3;font-weight:700;letter-spacing:1px;margin:28px 0 6px;transform:rotate(-.6deg)}
+h1 .q{color:var(--orange)}
+.nw{white-space:nowrap}
+.alpha-line{display:flex;align-items:center;gap:16px;margin:4px 0 26px;transform:rotate(-.8deg)}
+.alpha-line .glyph{font-size:clamp(66px,10vw,120px);color:var(--orange);font-weight:700;line-height:1;font-family:var(--serif);font-style:italic}
+.alpha-line .word{font-size:clamp(42px,6.6vw,76px);font-weight:700}
+.hero-arrow{width:clamp(72px,9vw,112px);flex:0 0 auto;margin-top:-26px}
+.hero-sub{max-width:600px;color:var(--ink-2);font-size:18px}
+.hero-sub b{color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1.3px solid var(--line);background:var(--paper-2);padding:4px 13px;border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+.chip b{color:var(--orange)}
+.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--ink-3);font-size:14px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+section.sec{padding:100px 22px}
+main section:nth-of-type(even){background:#f2eee2}
+.wrap{max-width:960px;margin:0 auto}
+h2{font-size:clamp(25px,3.6vw,37px);margin-bottom:26px;line-height:1.55;position:relative;padding-left:64px}
+.chap{position:absolute;left:0;top:5px;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1.6px solid var(--orange);border-radius:52% 46% 55% 45%/47% 54% 45% 56%;color:var(--orange);font-size:18px;transform:rotate(-6deg)}
+.lead{font-size:clamp(18px,2.4vw,21px);margin-bottom:16px}
+p.body{color:var(--ink-2);margin-bottom:18px;max-width:72ch}
+p.body b,.lead b,.closing b{color:var(--ink)}
+.hl-o{color:var(--orange);font-weight:700}
+.hl-b{color:var(--blue);font-weight:700}
+.u{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8Q15 2 30 7T60 7T90 7T118 5' fill='none' stroke='%23d9772f' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 100%;background-size:0% .4em;padding-bottom:.12em;transition:background-size 1.2s ease .35s}
+.ub{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8Q15 2 30 7T60 7T90 7T118 5' fill='none' stroke='%234a90b8' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.in .u{background-size:100% .4em}
+.board{background:var(--card);border:1.6px solid var(--ink);border-radius:16px 9px 18px 10px/10px 18px 9px 16px;padding:14px;margin:26px 0;box-shadow:3px 4px 0 rgba(35,32,27,.08)}
+.board canvas{width:100%;display:block}
+.caption{font-family:var(--sans);font-size:13px;color:var(--ink-3);margin-top:9px;line-height:1.6}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 4px}
+@media(max-width:760px){.cards3{grid-template-columns:1fr}}
+.wave-card{--wc:var(--orange);cursor:pointer;background:var(--card);border:1.6px solid var(--ink);border-radius:16px 9px 18px 10px/10px 18px 9px 16px;padding:16px 16px 14px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.wave-card:hover{transform:translateY(-3px)}
+.wave-card.active{border-color:var(--wc);box-shadow:4px 5px 0 var(--wcs)}
+.wave-card .wname{font-size:23px;font-weight:700;color:var(--wc)}
+.wave-card .whz{font-family:var(--serif);font-style:italic;color:var(--ink-2);font-size:15px}
+.wave-card .wdesc{font-size:14.5px;color:var(--ink-2);margin-top:6px;line-height:1.7}
+.c-alpha{--wc:#d9772f;--wcs:rgba(217,119,47,.25)}
+.c-beta{--wc:#4a90b8;--wcs:rgba(74,144,184,.25)}
+.c-theta{--wc:#3d9c8c;--wcs:rgba(61,156,140,.25)}
+.btn{font-family:var(--kai);font-size:16px;background:var(--paper-2);color:var(--ink);border:1.6px solid var(--ink);padding:9px 20px;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;cursor:pointer;box-shadow:2px 3px 0 rgba(35,32,27,.14);transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-block;line-height:1.5}
+.btn:hover{transform:translateY(-2px);box-shadow:3px 5px 0 rgba(35,32,27,.16)}
+.btn:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(35,32,27,.14)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.small{font-size:14px;padding:5px 14px}
+.btn.tiny{font-size:13px;padding:3px 9px}
+.btn.big{font-size:19px;padding:11px 32px}
+input[type=range]{accent-color:var(--orange);flex:1 1 160px;width:auto;min-width:120px;cursor:pointer}
+.ctl-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-family:var(--sans);font-size:14px;flex-wrap:wrap}
+.ctl-row label{flex:0 0 128px;color:var(--ink-2)}
+.ctl-row .val{flex:0 0 auto;min-width:86px;font-family:var(--serif);font-style:italic;font-size:16px}
+.seg{display:inline-flex;border:1.6px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;overflow:hidden}
+.seg button{font-family:var(--sans);font-size:13.5px;padding:7px 15px;background:transparent;border:none;cursor:pointer;color:var(--ink-2)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.qa{margin:20px 0;padding:16px 22px;border:1.6px solid var(--ink);border-radius:16px 9px 18px 10px/10px 18px 9px 16px;background:var(--card);box-shadow:3px 4px 0 rgba(35,32,27,.08)}
+.qa .q{display:block;color:var(--orange);font-weight:700;font-size:18px;margin-bottom:4px}
+.spectrum{position:relative;padding:8px 0 62px;user-select:none;touch-action:none;cursor:ew-resize}
+.spec-zones{display:flex;height:66px;border:1.6px solid var(--ink);border-radius:12px 6px 14px 7px/7px 14px 6px 12px;overflow:hidden}
+.z{display:flex;flex-direction:column;justify-content:center;padding:0 10px;font-size:14.5px;border-right:1.4px dashed var(--ink);line-height:1.5}
+.z:last-child{border-right:none}
+.z i{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--ink-2)}
+.z-inf{background:repeating-linear-gradient(45deg,var(--paper) 0 6px,#ece5d5 6px 12px)}
+.z-aud{background:#e7f0f5}
+.z-ult{background:repeating-linear-gradient(-45deg,var(--paper) 0 6px,#f3e5d4 6px 12px)}
+.spec-bands{position:relative;height:26px;margin-top:8px}
+.sb{position:absolute;top:0;height:24px;border:1.4px solid var(--ink-3);border-radius:8px;background:rgba(35,32,27,.05);font-family:var(--sans);font-size:11.5px;display:flex;align-items:center;color:var(--ink-2)}
+.sb-brain{justify-content:flex-start;padding-left:8px}
+.sb-alpha{border-color:var(--orange);background:rgba(217,119,47,.20);font-weight:700}
+.sb-alpha span{position:absolute;left:calc(100% + 8px);color:var(--orange);white-space:nowrap}
+.spec-scale{position:relative;height:18px;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:12px;color:var(--ink-3)}
+.spec-scale span{position:absolute;transform:translateX(-50%)}
+.spec-scale span:first-child{transform:none}
+.spec-scale span:last-child{transform:translateX(-100%)}
+.spec-probe{position:absolute;top:8px;height:100px;left:20%;width:0;pointer-events:none}
+.probe-line{position:absolute;top:-5px;bottom:-5px;width:2.5px;background:var(--orange);transform:translateX(-50%);border-radius:2px}
+.probe-line::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--orange);border:2px solid var(--paper-2);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.probe-read{position:absolute;top:calc(100% + 26px);transform:translateX(-50%);background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:12.5px;line-height:1.6;padding:6px 12px;border-radius:10px;white-space:nowrap}
+.probe-read b{color:#f6c89a;font-family:var(--serif);font-style:italic;font-size:14px}
+.story{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin:26px 0;align-items:start}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+.story-page{font-family:var(--song);font-size:15.5px;color:var(--ink-2);background:var(--paper-2);border:1.4px solid var(--line);outline:1.3px solid var(--line);outline-offset:3px;padding:24px 26px;border-radius:4px;box-shadow:5px 6px 0 rgba(35,32,27,.07)}
+.story-page p{margin-bottom:12px;text-align:justify}
+.story-page p:last-child{margin-bottom:0}
+.story-page b{color:var(--ink)}
+.bigconcept{font-size:clamp(24px,3.4vw,33px);font-weight:700;transform:rotate(-1.4deg);line-height:1.5}
+.bigconcept em{display:block;font-size:14px;color:var(--orange);font-style:normal;margin-top:6px;letter-spacing:3px}
+.story-annot{border:1.6px dashed var(--blue);border-radius:14px;padding:20px;background:rgba(74,144,184,.06)}
+.marginnote{display:inline-block;font-size:15px;background:var(--orange-2);border:1.6px dashed var(--orange);padding:13px 18px;transform:rotate(1deg);max-width:460px;margin:6px 0 10px;border-radius:4px}
+.fork-svg{width:100%;max-width:660px;display:block;margin:0 auto}
+.fork-svg text{font-family:var(--kai)}
+.fork-svg .tube{stroke:#23201b;stroke-width:4;opacity:.35;fill:none;stroke-dasharray:7 9}
+.fork-svg.playing .tube{stroke:var(--orange);opacity:.95;animation:dashmove .5s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-32}}
+.fork-svg.playing .fork{animation:shake .14s linear infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.6px)}75%{transform:translateX(1.6px)}}
+.twosines{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:700px){.twosines{grid-template-columns:1fr}}
+.twosines figure{background:var(--card);border:1.4px solid var(--ink);border-radius:14px 8px 16px 9px/9px 16px 8px 14px;padding:14px 16px 10px;margin:0}
+.twosines svg{width:100%;display:block}
+.twosines path{stroke:#23201b;stroke-width:2.4;fill:none;stroke-linecap:round}
+.twosines figcaption{font-size:14px;color:var(--ink-2);margin-top:8px}
+.steps{counter-reset:st;margin:28px 0;display:grid;gap:16px}
+.step{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:16px 9px 18px 10px/10px 18px 9px 16px;padding:18px 20px 16px 70px;box-shadow:3px 4px 0 rgba(35,32,27,.07)}
+.step::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:18px;width:36px;height:36px;display:grid;place-items:center;border:1.6px solid var(--orange);border-radius:52% 46% 55% 45%/47% 54% 45% 56%;color:var(--orange);font-size:17px}
+.step h4{font-size:18px;margin-bottom:8px}
+.frm{font-family:var(--serif);font-style:italic;font-size:18px;background:var(--paper);border:1.4px dashed var(--line);border-radius:10px;padding:10px 18px;margin:10px 0;display:block;overflow-x:auto;white-space:nowrap;line-height:1.8}
+.frm b{color:var(--orange)}
+.frm.big{font-size:clamp(17px,2.6vw,22px);text-align:center;white-space:normal;padding:16px 20px}
+.frm-annot{font-family:var(--sans);font-size:13.5px;color:var(--ink-2);margin:2px 0 20px 8px;line-height:1.8}
+.frm-annot b{color:var(--orange)}
+.note-o{font-size:14.5px;color:var(--orange)}
+.quote{font-family:var(--song);background:var(--paper-2);border:1.3px solid var(--line);outline:1.3px solid var(--line);outline-offset:3px;padding:22px 26px;margin:26px 0;font-size:15px;color:var(--ink-2);text-align:justify;border-radius:3px}
+.quote .cite{display:block;text-align:right;margin-top:10px;font-family:var(--sans);font-size:13px;color:var(--ink-3)}
+.note-mso{background:rgba(74,144,184,.07);border:1.5px dashed var(--blue);border-radius:14px;padding:16px 22px;margin:24px 0;font-size:15.5px}
+.note-mso b{color:var(--blue)}
+.readout{margin-top:8px}
+.readout .frm{background:var(--paper-2);border-style:solid}
+.hp-warn{font-size:15.5px;background:var(--orange-2);border:1.6px dashed var(--orange);border-radius:12px;padding:12px 20px;margin:0 0 22px}
+.player{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:840px){.player{grid-template-columns:1fr}}
+.diffbox{font-size:17px;margin:14px 0 6px}
+.diffbox b{font-family:var(--serif);font-style:italic;font-size:27px;color:var(--orange);padding:0 2px}
+.bands{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.band{font-family:var(--sans);font-size:12.5px;border:1.3px solid var(--line);color:var(--ink-3);padding:2px 10px;border-radius:10px;transition:.2s}
+.band.on{border-color:var(--bc);color:var(--bc);font-weight:600;transform:translateY(-1px)}
+.scopelabel{font-family:var(--sans);font-size:13px;color:var(--ink-2);margin-bottom:6px}
+#scopeCv,#envCv{background:#fbf8f0;border:1px solid var(--line);border-radius:10px}
+.beatled{display:inline-block;width:15px;height:15px;border-radius:50%;background:var(--orange);vertical-align:middle;margin-right:9px;transition:opacity .05s}
+.beatled-wrap{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);display:inline-flex;align-items:center;line-height:1.5}
+.tog{opacity:.45}
+.tog.on{opacity:1;background:var(--ink);color:var(--paper)}
+.aside{margin-top:38px}
+.aside h4{font-size:20px;margin-bottom:8px}
+.tscroll{overflow-x:auto;margin:26px 0}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;min-width:640px}
+.cmp th,.cmp td{border:1.4px solid var(--ink);padding:12px 15px;text-align:left;vertical-align:top}
+.cmp th{font-size:17.5px;background:var(--paper-2);font-family:var(--kai)}
+.cmp th:first-child{width:96px}
+.cmp td:first-child{font-family:var(--sans);font-size:13px;color:var(--ink-3)}
+.cmp .f{font-family:var(--serif);font-style:italic;font-size:14px;white-space:nowrap}
+.closing{margin:46px auto 10px;max-width:660px;text-align:center;font-size:19px}
+.closing p{margin-bottom:10px}
+.closing .hl-o{font-size:21px}
+footer{border-top:1.6px solid var(--ink);margin-top:70px;padding:44px 22px 64px;background:var(--paper-2)}
+footer .wrap{max-width:960px}
+footer p{font-family:var(--sans);font-size:13.5px;color:var(--ink-2);margin:6px 0}
+#neuronCv{height:260px}
+#waveRowsCv{height:250px}
+#entrainCv{height:225px}
+#bellCv{height:270px}
+#waveLabCv{height:340px}
+#scopeCv{height:190px}
+#envCv{height:88px}
+#isoCv{height:300px}
+#fourierCv{height:250px}
+@media(max-width:640px){#waveLabCv{height:270px}#isoCv{height:260px}#bellCv{height:230px}}
+#pill{position:fixed;right:18px;bottom:18px;z-index:55;display:none;align-items:center;gap:11px;background:var(--ink);color:var(--paper);padding:9px 15px;border-radius:14px 7px 15px 8px/8px 15px 7px 14px;font-family:var(--sans);font-size:13.5px;box-shadow:3px 4px 0 rgba(35,32,27,.2)}
+#pill.show{display:flex}
+#pill .dotp{width:9px;height:9px;border-radius:50%;background:var(--orange);animation:pulse 1s infinite;flex:0 0 auto}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+#pill button{background:none;border:1.2px solid var(--paper);color:var(--paper);border-radius:8px;padding:2px 11px;cursor:pointer;font-size:12px;font-family:var(--sans)}
+#toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:11px 22px;border-radius:12px;font-family:var(--sans);font-size:14px;opacity:0;pointer-events:none;transition:.35s;z-index:70;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{transition:none;opacity:1;transform:none}
+  .scroll-hint,.hero-inner{animation:none}
+  .u,.ub{transition:none;background-size:100% .4em}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<nav class="top">
+  <a class="logo" href="#hero"><b>α</b>·音乐</a>
+  <div class="navlinks">
+    <a href="#s1"><b>01</b><span>脑电波</span></a>
+    <a href="#s2"><b>02</b><span>三种波</span></a>
+    <a href="#s3"><b>03</b><span>夹带</span></a>
+    <a href="#s4"><b>04</b><span>难题</span></a>
+    <a href="#s5"><b>05</b><span>双耳差频</span></a>
+    <a href="#s6"><b>06</b><span>铃铛与公式</span></a>
+    <a href="#s7"><b>07</b><span>发生器</span></a>
+    <a href="#s8"><b>08</b><span>等时音</span></a>
+    <a href="#s9"><b>09</b><span>对比</span></a>
+  </div>
+</nav>
+
+<header id="hero">
+  <div class="hero-inner">
+    <span class="kicker">一份可以「边看边听」的交互式笔记</span>
+    <h1>深度专注 / <span class="nw">助眠音乐<span class="q">？</span></span></h1>
+    <div class="alpha-line">
+      <svg class="hero-arrow" viewBox="0 0 130 100" aria-hidden="true">
+        <path d="M16 10 C 30 62, 66 78, 112 66" fill="none" stroke="#23201b" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M96 56 L113 66 L95 79" fill="none" stroke="#23201b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="glyph">α</span><span class="word">音乐</span>
+    </div>
+    <p class="hero-sub">从大脑里 860 亿个神经元出发，一路推导到一条三角函数——<br>「α 波音乐」到底是怎么被<b>算</b>出来的？答案藏在你的两只耳朵里。</p>
+    <div class="hero-meta">
+      <span class="chip">🎧 建议佩戴耳机</span>
+      <span class="chip"><b>9</b> 个章节 · 约 <b>8</b> 分钟</span>
+      <span class="chip">内含可发声的「双耳差频发生器」</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="#s1">从大脑开始 ↓</a>
+      <a class="btn" href="#s7">直接去听 →</a>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ 往下滑</div>
+</header>
+
+<main>
+
+<!-- 01 -->
+<section class="sec" id="s1">
+  <div class="wrap reveal">
+    <h2><span class="chap">01</span>我们先从大脑中的「<span class="u">波</span>」开始讲起</h2>
+    <p class="lead">人类的脑子中大约有 <b>860 亿个神经细胞</b>。</p>
+    <p class="body">它们传递信息的<b>唯一方式</b>，就是<b>互相放电</b>——一个神经元放电，会刺激旁边的神经元跟着放电。无数个微小的电信号汇聚在一起，就形成了一股<b>微弱的电流</b>。这股电流的「节奏」，就是我们后面要反复打交道的——<span class="hl-b">脑波</span>。</p>
+    <div class="board">
+      <canvas id="neuronCv"></canvas>
+      <div class="caption">示意图 · 每个亮点都是一个神经元 · 点击画布任意处，亲自触发一次「放电」</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="sec" id="s2">
+  <div class="wrap reveal">
+    <h2><span class="chap">02</span>人处于不同状态时，电波的频率也各不相同</h2>
+    <div class="cards3">
+      <div class="wave-card c-alpha active" data-w="alpha">
+        <div class="wname">α 波</div><div class="whz">8 – 12 Hz</div>
+        <div class="wdesc">放松、平静，容易产生灵感、记忆好</div>
+      </div>
+      <div class="wave-card c-beta" data-w="beta">
+        <div class="wname">β 波</div><div class="whz">13 – 30 Hz</div>
+        <div class="wdesc">高度集中、警觉、甚至焦虑</div>
+      </div>
+      <div class="wave-card c-theta" data-w="theta">
+        <div class="wname">θ 波</div><div class="whz">4 – 8 Hz</div>
+        <div class="wdesc">深度放松、冥想、浅睡（原视频没来得及写完的一行，帮你补上）</div>
+      </div>
+    </div>
+    <div class="board">
+      <canvas id="waveRowsCv"></canvas>
+      <div class="caption">波形按真实频率慢放 10 倍演示 · 点击上方卡片切换</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="sec" id="s3">
+  <div class="wrap reveal">
+    <h2><span class="chap">03</span>「<span class="ub u">脑波夹带</span>」：大脑为什么这么听话？</h2>
+    <p class="body">当我们听到一个<b>稳定的节律输入</b>（比如一段 10Hz 的旋律），大脑神经元就会持续受到刺激，形成<b>同频率的脑波</b>——这种现象叫做 <span class="hl-b">「脑波夹带」</span>。</p>
+    <div class="qa">
+      <span class="q">❓ 为什么大脑这么听话？</span>
+      <span>这是大脑的<b>进化本能</b>，叫做「<b>神经同步</b>」——用来<b>节省能量、提高效率</b>。</span>
+    </div>
+    <div class="board">
+      <div class="ctl-row">
+        <label>节律输入</label>
+        <div class="seg" id="entFreq">
+          <button data-f="6">θ 6Hz</button>
+          <button data-f="10" class="on">α 10Hz</button>
+          <button data-f="18">β 18Hz</button>
+        </div>
+        <span style="flex:1"></span>
+        <button class="btn small primary" id="entStart">▶ 开始夹带（有声）</button>
+        <button class="btn small" id="entReset">↺ 重置</button>
+      </div>
+      <canvas id="entrainCv"></canvas>
+      <div class="caption">上排橙点 = 稳定的节律输入 · 黑线 = 你的脑波 · 点击「开始夹带」，看杂乱的脑波被慢慢「拉」到同频 · 🎧 有声演示：戴上耳机，会听到与节律同频的双耳差频嗡鸣（外放则听到物理拍音）</div>
+    </div>
+    <p class="body">所以，如果我们想要进入<b>心流状态</b>，就可以<b>听 α 波的旋律</b>来帮助自己实现。现在，我们来研究一下：<b>怎么制作出一个 α 波的旋律？</b></p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="sec" id="s4">
+  <div class="wrap reveal">
+    <h2><span class="chap">04</span>BUT——一个尴尬的难题</h2>
+    <p class="body">我们刚刚提到，α 波的频率是 <b>8–12Hz</b>。可是，人耳能听到的声音频率范围，大约只有 <b>20 – 20000Hz</b>。也就是说，<span class="hl-o">10Hz 已经属于次声波了</span>——想靠「直接听」来听 α 波？耳朵根本收不到。</p>
+    <div class="board">
+      <div class="spectrum" id="spectrum">
+        <div class="spec-zones">
+          <div class="z z-inf" style="width:26.01%">次声波<i>&lt; 20 Hz</i></div>
+          <div class="z z-aud" style="width:60%">人耳可听<i>20 Hz – 20 kHz</i></div>
+          <div class="z z-ult" style="width:13.99%">超声波<i>&gt; 20 kHz</i></div>
+        </div>
+        <div class="spec-bands">
+          <div class="sb sb-brain" style="left:0;width:29.54%"><span>脑波 1–30Hz</span></div>
+          <div class="sb sb-alpha" style="left:18.06%;width:3.55%"><span>α 8–12Hz →</span></div>
+        </div>
+        <div class="spec-scale">
+          <span style="left:0">1</span><span style="left:20%">10</span><span style="left:40%">100</span>
+          <span style="left:60%">1k</span><span style="left:80%">10k</span><span style="left:100%">100k</span>
+        </div>
+        <div class="spec-probe" id="probe">
+          <div class="probe-line"></div>
+          <div class="probe-read" id="probeRead"></div>
+        </div>
+      </div>
+      <div class="caption">对数刻度（单位 Hz）· 上下拖动探针，看看各个频段都「住」着什么</div>
+    </div>
+    <p class="body">这个问题是怎么被解决的呢？这里要穿插一条小故事——故事的主角，是一位<b>气象学家</b>。</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="sec" id="s5">
+  <div class="wrap reveal">
+    <h2><span class="chap">05</span>「<span class="ub u">双耳差频</span>」· 一位气象学家的意外发现</h2>
+    <div class="story">
+      <div class="story-page">
+        <p><b>多费</b>的灵感来源于一个非常精巧的实验。当时他大约 35 岁，在一所中学任教。</p>
+        <p>他让一位受试者坐在房间里，在他<b>左右两边各放一个音叉</b>，并通过橡胶管将音叉的声音<b>分别导入受试者的左右耳</b>。关键在于，这两个音叉的振动频率被设置得<b>极其接近，但并不相同</b>（例如，一个 450 赫兹，另一个 470 赫兹）。</p>
+        <p>结果，受试者听到的<b>并不是两个独立的声音</b>，而是一个单一的、缓慢摆动的「<b>嗡嗡</b>」声（即差频）。多费由此首次科学地描述了这一现象，并在《物理学汇刊》（<i>Repertorium der Physik</i>）上发表了这一发现。</p>
+      </div>
+      <div class="story-annot">
+        <div class="bigconcept">⇒「<span class="hl-b">双耳差频</span>」<em>重要概念！！！</em></div>
+        <p class="body" style="margin-top:12px">后来，这个现象与<b>脑电波和神经系统</b>联系了起来。</p>
+      </div>
+    </div>
+    <div class="marginnote">💡 反过来思考：如果一个人听到的<b>不是单一声音</b>（而是两个分离的音）→ 可能提示<b>神经系统存在损伤</b>。</div>
+    <div class="board">
+      <svg viewBox="0 0 760 300" class="fork-svg" id="forkSvg" role="img" aria-label="双耳差频音叉实验示意">
+        <g class="fork">
+          <path d="M60 42 L60 148 Q60 166 78 166 L112 166 Q130 166 130 148 L130 42" fill="none" stroke="#23201b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M95 166 L95 234" stroke="#23201b" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <text x="95" y="266" text-anchor="middle" font-size="15" fill="#5d574c" id="forkLabelA">左耳输入 fA = 450Hz</text>
+        <g class="fork">
+          <path d="M630 42 L630 148 Q630 166 648 166 L682 166 Q700 166 700 148 L700 42" fill="none" stroke="#23201b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M665 166 L665 234" stroke="#23201b" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <text x="665" y="266" text-anchor="middle" font-size="15" fill="#5d574c" id="forkLabelB">右耳输入 fB = 470Hz</text>
+        <path d="M328 150 Q380 92 432 150" fill="none" stroke="#23201b" stroke-width="6" stroke-linecap="round"/>
+        <rect x="314" y="142" width="28" height="48" rx="12" fill="none" stroke="#23201b" stroke-width="5"/>
+        <rect x="418" y="142" width="28" height="48" rx="12" fill="none" stroke="#23201b" stroke-width="5"/>
+        <text x="380" y="266" text-anchor="middle" font-size="15" fill="#5d574c">受试者（左右耳各听一个频率）</text>
+        <path class="tube" d="M95 48 C 150 6, 250 90, 320 154"/>
+        <path class="tube" d="M665 48 C 610 6, 510 90, 440 154"/>
+      </svg>
+      <div class="ctl-row"><label>左耳音叉 f<sub>A</sub></label><input type="range" id="forkA" min="380" max="520" value="450" step="1"><span class="val" id="forkAv">450 Hz</span></div>
+      <div class="ctl-row"><label>右耳音叉 f<sub>B</sub></label><input type="range" id="forkB" min="380" max="520" value="470" step="1"><span class="val" id="forkBv">470 Hz</span></div>
+      <div class="ctl-row"><label>差频 |f<sub>A</sub>−f<sub>B</sub>|</label><span class="val" id="forkDiff" style="flex:1;text-align:left;min-width:0">20 Hz → 缓慢摆动的「嗡嗡」声</span></div>
+      <div style="margin-top:8px"><button class="btn primary" id="forkPlay">▶ 试听这段「嗡嗡」声（需耳机）</button></div>
+      <div class="caption">两个频率极其接近、但并不相同 · 大脑会把它们「合成」成一个带嗡鸣的音——这不是耳朵里的物理叠加，而是大脑的杰作</div>
+    </div>
+  </div>
+</section>
+<!-- 06 -->
+<section class="sec" id="s6">
+  <div class="wrap reveal">
+    <h2><span class="chap">06</span>从两个铃铛，到一条公式</h2>
+    <p class="body">了解了「双耳差频」的原理，我们就可以研究 α 音乐的频率是如何计算的了。我们先来想象有两个铃铛：</p>
+    <div class="board">
+      <div class="ctl-row">
+        <label>两个铃铛</label>
+        <span style="flex:1"></span>
+        <button class="btn small" id="bellBtn">⏸ 暂停</button>
+        <button class="btn small" id="bellReset">↺ 重置</button>
+      </div>
+      <canvas id="bellCv"></canvas>
+      <div class="caption" id="bellCap">它们从同一时间开始转动……</div>
+    </div>
+    <p class="body">它们从同一时间开始转。<b>B 每秒比 A 多跑 10 圈</b> → <span class="hl-o">每过 0.1 秒，B 比 A 多跑一整圈（再次重合）</span>。</p>
+    <p class="body">将它类比到声波上——我们知道，波的形状是这样的：</p>
+    <div class="twosines">
+      <figure>
+        <svg viewBox="0 0 240 90"><path d="M4 45 C 22 -8, 40 -8, 58 45 S 94 98, 112 45 S 148 -8, 166 45 S 202 98, 220 45"/></svg>
+        <figcaption>声波 A · 一秒钟震动 200 次（f<sub>A</sub> = 200）</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 240 90"><path d="M4 45 C 20 -8, 36 -8, 52 45 S 84 98, 100 45 S 132 -8, 148 45 S 180 98, 196 45 S 226 -6, 234 24"/></svg>
+        <figcaption>声波 B · 一秒钟震动 210 次（f<sub>B</sub> = 210）</figcaption>
+      </figure>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h4>写出两列波的方程</h4>
+        <span class="frm">y<sub>A</sub> = A·sin(2π·f<sub>A</sub>·t)　　　　y<sub>B</sub> = A·sin(2π·f<sub>B</sub>·t)</span>
+      </div>
+      <div class="step">
+        <h4>我们同时听到这两个声音 → 二者相加</h4>
+        <span class="frm">y<sub>A</sub> + y<sub>B</sub> = A·[ sin(2π·f<sub>A</sub>·t) + sin(2π·f<sub>B</sub>·t) ]</span>
+      </div>
+      <div class="step">
+        <h4>和差化积</h4>
+        <span class="frm">= 2A·sin( 2π·<b>(f<sub>A</sub>+f<sub>B</sub>)/2</b>·t ) · cos( 2π·<b>(f<sub>A</sub>−f<sub>B</sub>)/2</b>·t )</span>
+        <div class="note-o">↑ 这里用到的，就是「和差化积公式」</div>
+      </div>
+      <div class="step">
+        <h4>用神经科学，来读懂这个式子</h4>
+        <span class="frm">平均值 <b>(f<sub>A</sub>+f<sub>B</sub>)/2</b> → 主观感知到的声音（音高）<br>差值 <b>|f<sub>A</sub>−f<sub>B</sub>|</b> → 该声波之脉冲频率（嗡鸣的快慢）</span>
+        <div class="note-o">↑ 这不是物理平均，而是听觉系统在频率冲突下的「妥协」（见下方引文）</div>
+      </div>
+      <div class="step">
+        <h4>代入 f<sub>A</sub> = 200，f<sub>B</sub> = 210</h4>
+        <span class="frm">= 2A·sin( 2π·<b>205</b>·t ) · cos( 2π·<b>5</b>·t )</span>
+        <div class="note-o">↑ 205Hz 就是你「听到」的那个音；而每过 0.1 秒音量达到一次 max——和铃铛的重合周期完全一致！</div>
+      </div>
+      <div class="step">
+        <h4>结论</h4>
+        <p class="body" style="margin-bottom:0">不难发现：无论代入什么数据，只要两个声波频率<b>相差 10</b>，相加后总能得到一个 <span class="hl-o">10Hz 的声波包络</span>。</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      「当双耳收到不同频率之声音、产生信息整合问题时，大脑内部会『合成』第三个声音。这意味着听觉系统在某个层级上放弃了两个原始频率的独立表征，产生一个统一之音高知觉——这事实上是听觉系统在频率冲突下做出的妥协，而非单纯的物理平均。」
+      <span class="cite">—— Oster (1973)，《Scientific American》</span>
+    </div>
+    <div class="note-mso">🧠 <b>神经元小知识 · MSO：</b>人类听觉系统中名为「MSO」（上橄榄内侧核）的神经元，会推测两耳信号到达的时间差——只有两路脉冲<b>同时抵达</b>，MSO 神经元才会产生<b>最大放电</b>。</div>
+
+    <div class="board">
+      <div class="ctl-row"><label>声波 A 频率 f<sub>A</sub></label><input type="range" id="wlA" min="100" max="400" value="200" step="1"><span class="val" id="wlAv">200 Hz</span></div>
+      <div class="ctl-row"><label>声波 B 频率 f<sub>B</sub></label><input type="range" id="wlB" min="100" max="400" value="210" step="1"><span class="val" id="wlBv">210 Hz</span></div>
+      <div class="ctl-row"><label>显示</label><button class="btn small tog on" id="wlTA">A（蓝）</button><button class="btn small tog on" id="wlTB">B（橙）</button></div>
+      <canvas id="waveLabCv"></canvas>
+      <div class="caption">把玩这条公式 · 拖动滑块，亲眼看「包络」如何出现 · 黑线 = y<sub>A</sub>+y<sub>B</sub> · 橙色虚线 = 包络（音量的起伏）· 竖虚线 = 音量最大的时刻</div>
+      <div class="readout">
+        <span class="frm" id="wlFormula"></span>
+        <div id="wlInfo" style="font-family:var(--sans);font-size:14px;color:var(--ink-2);margin-top:6px"></div>
+        <div id="wlBand" style="margin-top:4px;font-size:15px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="sec" id="s7">
+  <div class="wrap reveal">
+    <h2><span class="chap">07</span>亲手聆听 · 双耳差频发生器</h2>
+    <div class="hp-warn">🎧 <b>请佩戴耳机。</b>双耳差频只有在「左右耳分别接收不同频率」时才会产生——它是大脑替你合成的第三个声音。</div>
+    <div class="board">
+      <div class="player">
+        <div class="p-left">
+          <div class="ctl-row"><label>左耳 f<sub>A</sub></label><input type="range" id="pA" min="150" max="500" value="200" step="1"><span class="val" id="pAv">200 Hz</span></div>
+          <div class="ctl-row"><label>右耳 f<sub>B</sub></label><input type="range" id="pB" min="150" max="500" value="210" step="1"><span class="val" id="pBv">210 Hz</span></div>
+          <div class="ctl-row"><label>音量</label><input type="range" id="pVol" min="0" max="80" value="35"><span class="val" id="pVolv">35%</span></div>
+          <div class="ctl-row"><label>模式</label>
+            <div class="seg" id="modeSeg">
+              <button data-m="binaural" class="on">双耳（需耳机）</button>
+              <button data-m="mono">单声道（可外放）</button>
+            </div>
+          </div>
+          <div class="ctl-row"><label>预设</label>
+            <button class="btn tiny" data-pre="theta">θ 波 6Hz</button>
+            <button class="btn tiny" data-pre="alpha">α 波 10Hz</button>
+            <button class="btn tiny" data-pre="beta">β 波 18Hz</button>
+          </div>
+          <div class="diffbox">差频 |f<sub>A</sub>−f<sub>B</sub>| = <b id="pDiff">10</b> Hz → <span id="pBand">α 波段</span></div>
+          <div class="bands" id="bandRow">
+            <span class="band" data-b="delta" style="--bc:#8f887a">δ 0.5–4Hz</span>
+            <span class="band" data-b="theta" style="--bc:#3d9c8c">θ 4–8Hz</span>
+            <span class="band" data-b="alpha" style="--bc:#d9772f">α 8–12Hz</span>
+            <span class="band" data-b="beta" style="--bc:#4a90b8">β 13–30Hz</span>
+            <span class="band" data-b="gamma" style="--bc:#8f887a">γ 30Hz+</span>
+          </div>
+          <div style="display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap">
+            <button class="btn primary big" id="playBtn">▶ 播放</button>
+            <span class="beatled-wrap"><i class="beatled" id="beatLed"></i>脉冲指示（随差频闪烁）</span>
+          </div>
+        </div>
+        <div class="p-right">
+          <div class="scopelabel">实时波形（示波器）</div>
+          <canvas id="scopeCv"></canvas>
+          <div class="scopelabel" style="margin-top:12px">音量包络 · 最近 2 秒 <span id="envNote"></span></div>
+          <canvas id="envCv"></canvas>
+        </div>
+      </div>
+      <div class="caption">「双耳」模式：左耳只听到 f<sub>A</sub>、右耳只听到 f<sub>B</sub>，嗡鸣在大脑内合成；切到「单声道」对比：两音都进双耳，在空气里物理叠加，你听到的是真实的「拍音」。</div>
+    </div>
+    <p class="body" style="font-size:15px">小声提醒：请把音量保持在舒适水平。本工具仅供科普演示，不构成任何医疗建议。</p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="sec" id="s8">
+  <div class="wrap reveal">
+    <h2><span class="chap">08</span>另一种做法：等时音（Isochronic Tones）</h2>
+    <p class="body">数学公式表达：<b>等时音</b>在数学上属于<b>极端的振幅调制</b>：</p>
+    <span class="frm big">y(t) = sin(2π·f<sub>载波</sub>·t) × <b>Square</b>(2π·f<sub>调制</sub>·t)</span>
+    <div class="frm-annot">↑ <b>f<sub>载波</sub></b>：基础音的频率　　<b>f<sub>调制</sub></b>：调制频率（波包开关声波）　　<b>Square</b>：方波函数</div>
+    <p class="body">方波函数在图象上只有两个值：<b>1（全开）和 0（全关）</b>。其实就等于给声音加了一个 <b>0/1 开关</b>：方波是 1 时，声音就出现；方波是 0 时，声音就消失。</p>
+    <div class="board">
+      <div class="ctl-row"><label>载波频率</label><input type="range" id="isoFc" min="100" max="400" value="200" step="1"><span class="val" id="isoFcv">200 Hz</span></div>
+      <div class="ctl-row"><label>调制频率</label><input type="range" id="isoFm" min="1" max="30" value="10" step="1"><span class="val" id="isoFmv">10 Hz</span></div>
+      <div style="margin:6px 0 4px"><button class="btn primary" id="isoPlay">▶ 试听等时音（外放即可）</button></div>
+      <canvas id="isoCv"></canvas>
+      <div class="caption">载波 × 方波开关 = 一串「断断续续」的音 · 等时音不需要耳机，扬声器就能听</div>
+    </div>
+    <div class="aside">
+      <h4>方波的题外话：<span class="u">傅里叶变换</span></h4>
+      <p class="body">我们先引入一个基本概念——<b>傅里叶变换</b>：一个把复杂的混合波<b>拆解</b>成无数个简单正弦波的数学工具。它能把任何复杂的声音（时域）变成频谱图上的一根根线，让人一眼看出一段声音中藏着哪些主要成分（比如 10Hz、30Hz、50Hz）。</p>
+      <div class="board">
+        <div class="ctl-row"><label>奇次谐波数量</label><input type="range" id="fqN" min="1" max="15" step="2" value="5"><span class="val" id="fqNv">5 个</span></div>
+        <canvas id="fourierCv"></canvas>
+        <div class="caption">左：时域波形（灰色虚线为目标方波）· 右：频谱图（一根根「线」）· 增加谐波数量，正弦波慢慢「长成」方波</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="sec" id="s9">
+  <div class="wrap reveal">
+    <h2><span class="chap">09</span>两种「α 波音乐」· 观点对比</h2>
+    <div class="tscroll">
+      <table class="cmp">
+        <tr><th></th><th>双耳差频 Binaural Beats</th><th>等时音 Isochronic Tones</th></tr>
+        <tr><td>原理</td><td>左右耳分别接收两个相近频率，大脑「合成」第三个声音（<b>神经层面</b>）</td><td>载波被方波 0/1 开关调制（<b>物理层面</b>）</td></tr>
+        <tr><td>公式</td><td class="f">y = 2A·sin(2π·(f<sub>A</sub>+f<sub>B</sub>)/2·t)·cos(2π·(f<sub>A</sub>−f<sub>B</sub>)/2·t)</td><td class="f">y = sin(2π·f<sub>载波</sub>·t) × Square(2π·f<sub>调制</sub>·t)</td></tr>
+        <tr><td>设备</td><td>必须使用耳机</td><td>耳机 / 扬声器皆可</td></tr>
+        <tr><td>感知音高</td><td>平均值 (f<sub>A</sub>+f<sub>B</sub>)/2</td><td>载波频率 f<sub>载波</sub></td></tr>
+        <tr><td>脉冲频率</td><td>差值 |f<sub>A</sub>−f<sub>B</sub>|</td><td>调制频率 f<sub>调制</sub></td></tr>
+        <tr><td>听感特点</td><td>脉冲在大脑内「合成」，声音圆润、连贯</td><td>脉冲是真实的声音开关，清晰、有力</td></tr>
+      </table>
+    </div>
+    <div class="closing">
+      <p>现在，你已经知道「深度专注 / 助眠音乐」是怎么被<b>计算</b>出来的了。</p>
+      <p>下一次戴上耳机、听到那段缓慢起伏的嗡鸣时，你会知道——<br><span class="hl-o">那是你的两只耳朵，正在大脑里做一道三角函数。</span></p>
+      <div style="margin-top:20px"><a class="btn primary" href="#s7">↩ 再去听一次</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="font-family:var(--kai);font-size:15px">α 音乐 · 交互式图解笔记</b> —— 改编自手绘白板视频《深度专注/助眠音乐？》（FlipaClip）。</p>
+    <p>参考文献：Dove, H. W. (1839). <i>Repertorium der Physik</i>.　Oster, G. (1973). Auditory beats in the brain. <i>Scientific American</i>.</p>
+    <p>本页为科普演示，不构成医疗建议；音频请以舒适音量聆听。θ 波频段（4–8Hz）为原视频未写完部分的通用补充。</p>
+    <p style="margin-top:14px"><a href="#hero" class="btn small">回到顶部 ↑</a></p>
+  </div>
+</footer>
+
+<div id="pill"><span class="dotp"></span><span id="pillTxt"></span><button id="pillStop">停止</button></div>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+/* ============ 基础工具 ============ */
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var TAU=Math.PI*2;
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+var KAI='"Kaiti SC","KaiTi","STKaiti",serif';
+var INK='#23201b',INK2='#6b6457',ORANGE='#d9772f',BLUE='#4a90b8',TEAL='#3d9c8c';
+
+function fitCanvas(cv){
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  var r=cv.getBoundingClientRect();
+  var w=Math.max(20,Math.round(r.width*dpr)),h=Math.max(20,Math.round(r.height*dpr));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  var ctx=cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx:ctx,W:r.width,H:r.height};
+}
+function trace(ctx,o){
+  var x0=o.x0||0,x1=o.x1,y=o.y,half=o.half,fn=o.fn,T=o.T,t0=o.t0||0;
+  var color=o.color||INK,width=o.width||2,alpha=(o.alpha==null?1:o.alpha),dash=o.dash||null;
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';
+  if(dash)ctx.setLineDash(dash);
+  ctx.beginPath();
+  var n=Math.max(260,Math.min(1600,Math.round(x1-x0)));
+  for(var i=0;i<=n;i++){
+    var x=x0+(x1-x0)*i/n,t=T*i/n+t0,v=fn(t);
+    if(v>2.5)v=2.5;if(v<-2.5)v=-2.5;
+    var yy=y-half*v;
+    if(i===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+  }
+  ctx.stroke();ctx.restore();
+}
+var comps=[];
+function reg(c){comps.push(c);}
+function vis(el){var r=el.getBoundingClientRect();return r.bottom>-80&&r.top<window.innerHeight+80;}
+
+/* ============ 滚动显现 & 导航 ============ */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+$$('.reveal').forEach(function(el){io.observe(el);});
+
+var navLinks=$$('.navlinks a');
+var secObs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      var id=e.target.id;
+      navLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id);});
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+['hero','s1','s2','s3','s4','s5','s6','s7','s8','s9'].forEach(function(id){
+  var el=document.getElementById(id);if(el)secObs.observe(el);
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
+  $('#progressBar').style.width=(p*100)+'%';
+},{passive:true});
+
+/* ============ Toast ============ */
+var toastT;
+function toast(msg){
+  var t=$('#toast');t.innerHTML=msg;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},3200);
+}
+
+/* ============ 音频引擎 ============ */
+var _ctx=null;
+function getCtx(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!_ctx)_ctx=new AC();
+  if(_ctx.state==='suspended')_ctx.resume();
+  return _ctx;
+}
+
+/* --- 双耳差频引擎 --- */
+var Engine={
+  playing:false,nodes:null,
+  st:{fA:200,fB:210,vol:.35,mode:'binaural',src:'player'},
+  subs:[],
+  on:function(f){this.subs.push(f);},
+  emit:function(){
+    var s={fA:this.st.fA,fB:this.st.fB,vol:this.st.vol,mode:this.st.mode,src:this.st.src,
+           diff:Math.abs(this.st.fA-this.st.fB),playing:this.playing};
+    this.subs.forEach(function(f){try{f(s);}catch(e){}});
+  },
+  start:function(){
+    try{getCtx();}catch(e){toast('浏览器拦截了音频，请再点一次');return;}
+    if(this.playing)return;
+    IsoEngine.stop(true);
+    var c=_ctx,st=this.st;
+    var oA=c.createOscillator(),oB=c.createOscillator();
+    oA.type='sine';oB.type='sine';
+    oA.frequency.value=st.fA;oB.frequency.value=st.fB;
+    var gA=c.createGain(),gB=c.createGain();
+    var mg=c.createChannelMerger(2);
+    oA.connect(gA);oB.connect(gB);
+    if(st.mode==='binaural'){gA.connect(mg,0,0);gB.connect(mg,0,1);}
+    else{gA.connect(mg,0,0);gA.connect(mg,0,1);gB.connect(mg,0,0);gB.connect(mg,0,1);}
+    var master=c.createGain();master.gain.value=0;
+    var an=c.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
+    mg.connect(master);master.connect(an);an.connect(c.destination);
+    var t=c.currentTime;
+    master.gain.setValueAtTime(0,t);
+    master.gain.linearRampToValueAtTime(st.vol,t+.25);
+    oA.start();oB.start();
+    this.nodes={oA:oA,oB:oB,master:master,an:an};
+    this.playing=true;this.emit();
+  },
+  stop:function(silent){
+    if(this.nodes&&_ctx){
+      var c=_ctx,t=c.currentTime,n=this.nodes;
+      try{
+        n.master.gain.cancelScheduledValues(t);
+        n.master.gain.setValueAtTime(n.master.gain.value,t);
+        n.master.gain.linearRampToValueAtTime(0,t+.08);
+        n.oA.stop(t+.12);n.oB.stop(t+.12);
+      }catch(e){}
+    }
+    this.nodes=null;this.playing=false;
+    if(!silent)this.emit();else this.emit();
+  },
+  set:function(p){
+    var rebuild=false;
+    if(p.mode!=null&&p.mode!==this.st.mode&&this.playing)rebuild=true;
+    Object.assign(this.st,p);
+    if(this.playing&&this.nodes&&_ctx){
+      var t=_ctx.currentTime;
+      if(p.fA!=null)this.nodes.oA.frequency.setTargetAtTime(this.st.fA,t,.02);
+      if(p.fB!=null)this.nodes.oB.frequency.setTargetAtTime(this.st.fB,t,.02);
+      if(p.vol!=null)this.nodes.master.gain.setTargetAtTime(this.st.vol,t,.03);
+    }
+    if(rebuild){this.stop(true);this.start();}
+    this.emit();
+  },
+  toggle:function(){this.playing?this.stop():this.start();}
+};
+
+/* --- 等时音引擎 --- */
+var IsoEngine={
+  playing:false,nodes:null,
+  st:{fc:200,fm:10,vol:.28},
+  subs:[],
+  on:function(f){this.subs.push(f);},
+  emit:function(){
+    var s={fc:this.st.fc,fm:this.st.fm,vol:this.st.vol,playing:this.playing};
+    this.subs.forEach(function(f){try{f(s);}catch(e){}});
+  },
+  start:function(){
+    try{getCtx();}catch(e){toast('浏览器拦截了音频，请再点一次');return;}
+    if(this.playing)return;
+    Engine.stop(true);
+    var c=_ctx,st=this.st;
+    var o=c.createOscillator();o.type='sine';o.frequency.value=st.fc;
+    var gate=c.createGain();gate.gain.value=.5;
+    var lfo=c.createOscillator();lfo.type='square';lfo.frequency.value=st.fm;
+    var lg=c.createGain();lg.gain.value=.5;
+    lfo.connect(lg);lg.connect(gate.gain);
+    var master=c.createGain();master.gain.value=0;
+    o.connect(gate);gate.connect(master);master.connect(c.destination);
+    var t=c.currentTime;
+    master.gain.setValueAtTime(0,t);
+    master.gain.linearRampToValueAtTime(st.vol,t+.25);
+    o.start();lfo.start();
+    this.nodes={o:o,lfo:lfo,master:master};
+    this.playing=true;this.emit();
+  },
+  stop:function(silent){
+    if(this.nodes&&_ctx){
+      var c=_ctx,t=c.currentTime,n=this.nodes;
+      try{
+        n.master.gain.cancelScheduledValues(t);
+        n.master.gain.setValueAtTime(n.master.gain.value,t);
+        n.master.gain.linearRampToValueAtTime(0,t+.08);
+        n.o.stop(t+.12);n.lfo.stop(t+.12);
+      }catch(e){}
+    }
+    this.nodes=null;this.playing=false;this.emit();
+  },
+  set:function(p){
+    Object.assign(this.st,p);
+    if(this.playing&&this.nodes&&_ctx){
+      var t=_ctx.currentTime;
+      if(p.fc!=null)this.nodes.o.frequency.setTargetAtTime(this.st.fc,t,.02);
+      if(p.fm!=null)this.nodes.lfo.frequency.setTargetAtTime(this.st.fm,t,.02);
+    }
+    this.emit();
+  },
+  toggle:function(){this.playing?this.stop():this.start();}
+};
+
+/* ============ 频段判定 ============ */
+var BANDS=[
+  {id:'delta',min:.5,max:4,name:'δ 波段（深度睡眠）',color:'#8f887a'},
+  {id:'theta',min:4,max:8,name:'θ 波段',color:TEAL},
+  {id:'alpha',min:8,max:12.5,name:'α 波段',color:ORANGE},
+  {id:'beta',min:12.5,max:30,name:'β 波段',color:BLUE},
+  {id:'gamma',min:30,max:1e9,name:'γ 波段',color:'#8f887a'}
+];
+function bandOf(d){
+  d=Math.abs(d);
+  if(d<.5)return null;
+  for(var i=0;i<BANDS.length;i++)if(d>=BANDS[i].min&&d<BANDS[i].max)return BANDS[i];
+  return null;
+}
+
+/* ============ 01 神经元 ============ */
+var neurons={
+  cv:$('#neuronCv'),pulses:[],lastAuto:0,
+  draw:function(now){
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    if(now-this.lastAuto>2.4){
+      this.lastAuto=now;
+      this.pulses.push({x:60+Math.random()*(W-120),y:40+Math.random()*(H-80),t:now});
+      if(this.pulses.length>5)this.pulses.shift();
+    }
+    ctx.clearRect(0,0,W,H);
+    var sp=26;
+    for(var y=sp/2;y<H;y+=sp)for(var x=sp/2;x<W;x+=sp){
+      var b=.08+.05*Math.sin(now*1.2+x*.045+y*.06);
+      for(var i=0;i<this.pulses.length;i++){
+        var p=this.pulses[i],age=now-p.t,rr=age*150;
+        var dx=x-p.x,dy=y-p.y,d=Math.sqrt(dx*dx+dy*dy),dd=d-rr;
+        b+=Math.exp(-(dd*dd)/(2*32*32))*Math.max(0,1-age/1.5)*.95;
+      }
+      if(b>.02){
+        ctx.fillStyle='rgba(35,32,27,'+clamp(b,0,1).toFixed(3)+')';
+        ctx.beginPath();ctx.arc(x,y,1.5+clamp(b,0,1)*1.8,0,TAU);ctx.fill();
+      }
+    }
+    this.pulses=this.pulses.filter(function(p){return now-p.t<1.6;});
+  }
+};
+neurons.cv.addEventListener('pointerdown',function(e){
+  var r=neurons.cv.getBoundingClientRect();
+  neurons.pulses.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()/1000});
+  if(neurons.pulses.length>5)neurons.pulses.shift();
+});
+reg(neurons);
+
+/* ============ 02 三种脑波 ============ */
+var WAVE_DEFS={
+  alpha:{name:'α 波',hz:'8–12 Hz',f:10,color:ORANGE},
+  beta:{name:'β 波',hz:'13–30 Hz',f:20,color:BLUE},
+  theta:{name:'θ 波',hz:'4–8 Hz',f:6,color:TEAL}
+};
+var waveRows={
+  cv:$('#waveRowsCv'),sel:'alpha',
+  draw:function(now){
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    ctx.clearRect(0,0,W,H);
+    var ids=['alpha','beta','theta'],lh=H/3;
+    for(var i=0;i<ids.length;i++){
+      var w=WAVE_DEFS[ids[i]],on=ids[i]===this.sel;
+      var y=lh*i+lh/2+6;
+      ctx.font='15px '+KAI;
+      ctx.fillStyle=on?w.color:'rgba(35,32,27,.38)';
+      ctx.textAlign='left';ctx.textBaseline='alphabetic';
+      ctx.fillText(w.name+'   '+w.hz,12,lh*i+22);
+      var fd=w.f*.1;
+      trace(ctx,{x0:0,x1:W,y:y,half:lh*.28,fn:(function(fd){return function(t){return Math.sin(TAU*fd*t);};})(fd),
+        T:6,t0:now,color:w.color,width:on?2.4:1.4,alpha:on?1:.3});
+    }
+  }
+};
+reg(waveRows);
+$$('.wave-card').forEach(function(c){
+  c.addEventListener('click',function(){
+    $$('.wave-card').forEach(function(x){x.classList.remove('active');});
+    c.classList.add('active');
+    waveRows.sel=c.dataset.w;
+  });
+});
+
+/* ============ 03 脑波夹带 ============ */
+var ent={
+  cv:$('#entrainCv'),m:0,dir:0,f:10,
+  noise:function(t){
+    return .55*Math.sin(TAU*.53*t+1.7)+.35*Math.sin(TAU*.91*t+4.1)
+          +.25*Math.sin(TAU*1.62*t+2.6)+.18*Math.sin(TAU*2.71*t+.8);
+  },
+  draw:function(now,dt){
+    this.m=clamp(this.m+this.dir*dt/4,0,1);
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    ctx.clearRect(0,0,W,H);
+    var fd=this.f*.1;
+    var n=Math.max(8,Math.round(W/34)),ph=(now*fd)%1,px=ph*W;
+    for(var i=0;i<n;i++){
+      var x=(i+.5)/n*W;
+      var d=Math.min(Math.abs(x-px),W-Math.abs(x-px));
+      var b=.15+.85*Math.exp(-(d*d)/(2*26*26));
+      ctx.fillStyle='rgba(217,119,47,'+b.toFixed(3)+')';
+      ctx.beginPath();ctx.arc(x,28,4,0,TAU);ctx.fill();
+    }
+    ctx.font='12.5px '+KAI;ctx.fillStyle=INK2;ctx.textAlign='left';
+    ctx.fillText('节律输入（'+this.f+'Hz，慢放 10×）',12,16);
+    var y0=58,y1=H-30,ym=(y0+y1)/2,half=(y1-y0)/2;
+    ctx.strokeStyle='rgba(35,32,27,.12)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,ym);ctx.lineTo(W,ym);ctx.stroke();
+    var self=this;
+    trace(ctx,{x0:0,x1:W,y:ym,half:half,
+      fn:function(t){return (1-self.m)*self.noise(t)+self.m*1.15*Math.sin(TAU*fd*t);},
+      T:6,t0:now,color:INK,width:2.2});
+    ctx.font='15px '+KAI;ctx.textAlign='left';
+    if(this.m>.97){
+      ctx.fillStyle=TEAL;
+      ctx.fillText('✓ 已同步 —— 神经同步：节省能量、提高效率',12,H-8);
+    }else if(this.dir>0){
+      ctx.fillStyle=INK2;
+      ctx.fillText('夹带中…… '+Math.round(this.m*100)+'%',12,H-8);
+    }else{
+      ctx.fillStyle='rgba(35,32,27,.35)';
+      ctx.fillText('脑波：杂乱无章',12,H-8);
+    }
+  }
+};
+reg(ent);
+var ENT_MAP={6:[200,206],10:[200,210],18:[200,218]};
+$('#entStart').addEventListener('click',function(){
+  ent.dir=1;
+  var p=ENT_MAP[ent.f];
+  Engine.set({fA:p[0],fB:p[1],mode:'binaural',src:'entrain'});
+  Engine.start();
+  toast('🎧 戴耳机：左耳 '+p[0]+'Hz · 右耳 '+p[1]+'Hz → 大脑合成 '+ent.f+'Hz 的嗡鸣');
+});
+$('#entReset').addEventListener('click',function(){
+  ent.m=0;ent.dir=0;
+  if(Engine.playing&&Engine.st.src==='entrain')Engine.stop();
+});
+$$('#entFreq button').forEach(function(b){
+  b.addEventListener('click',function(){
+    $$('#entFreq button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');ent.f=+b.dataset.f;
+    if(Engine.playing&&Engine.st.src==='entrain'){
+      var p=ENT_MAP[ent.f];Engine.set({fA:p[0],fB:p[1]});
+    }
+  });
+});
+
+/* ============ 04 频谱探针 ============ */
+var spec={
+  el:$('#spectrum'),probe:$('#probe'),read:$('#probeRead'),f:10,
+  set:function(fr){
+    this.f=clamp(fr,1,1e5);
+    this.probe.style.left=(Math.log(this.f)/5*100)+'%';
+    var d=this.f,zone,note;
+    if(d<20){zone='次声波';note='人耳听不到的振动';}
+    else if(d<=20000){zone='人耳可听';note='耳朵能听到的范围';}
+    else{zone='超声波';note='蝙蝠与海豚的地盘';}
+    if(d>=8&&d<=12)note='<b style="color:#f2b583">α 波就住在这里</b> —— 可惜人耳听不到';
+    else if(d>12&&d<30)note='β 波频段（脑波 · 次声波）';
+    else if(d>=4&&d<8)note='θ 波频段（脑波 · 次声波）';
+    else if(d>=1&&d<4)note='δ 波频段（脑波 · 次声波）';
+    var fTxt=d<1000?((d<10?d.toFixed(1):Math.round(d))+' Hz'):((d/1000).toFixed(d<10000?1:0)+' kHz');
+    this.read.innerHTML='<b>'+fTxt+'</b> · '+zone+'<br><span>'+note+'</span>';
+  }
+};
+spec.set(10);
+(function(){
+  var dragging=false;
+  function move(e){
+    var r=spec.el.getBoundingClientRect();
+    var x=clamp((e.clientX-r.left)/r.width,.02,.98);
+    spec.set(Math.pow(10,x*5));
+  }
+  spec.el.addEventListener('pointerdown',function(e){dragging=true;spec.el.setPointerCapture(e.pointerId);move(e);});
+  spec.el.addEventListener('pointermove',function(e){if(dragging)move(e);});
+  spec.el.addEventListener('pointerup',function(){dragging=false;});
+  spec.el.addEventListener('pointercancel',function(){dragging=false;});
+})();
+
+/* ============ 05 音叉实验 ============ */
+var fork={A:450,B:470,
+  update:function(){
+    var d=Math.abs(this.A-this.B);
+    $('#forkAv').textContent=this.A+' Hz';
+    $('#forkBv').textContent=this.B+' Hz';
+    $('#forkDiff').innerHTML=d+' Hz → '+(d<=2?'几乎听不出嗡鸣':(d<15?'缓慢摆动的「嗡嗡」声':(d<40?'较快的「嗡嗡」声':'两个可分辨的音')));
+    $('#forkLabelA').textContent='左耳输入 fA = '+this.A+'Hz';
+    $('#forkLabelB').textContent='右耳输入 fB = '+this.B+'Hz';
+  }
+};
+fork.update();
+$('#forkA').addEventListener('input',function(e){
+  fork.A=+e.target.value;fork.update();
+  if(Engine.playing&&Engine.st.src==='fork')Engine.set({fA:fork.A});
+});
+$('#forkB').addEventListener('input',function(e){
+  fork.B=+e.target.value;fork.update();
+  if(Engine.playing&&Engine.st.src==='fork')Engine.set({fB:fork.B});
+});
+$('#forkPlay').addEventListener('click',function(){
+  if(Engine.playing&&Engine.st.src==='fork'){Engine.stop();return;}
+  Engine.set({fA:fork.A,fB:fork.B,mode:'binaural',src:'fork'});
+  Engine.start();
+  toast('🎧 请佩戴耳机：左耳 '+fork.A+'Hz · 右耳 '+fork.B+'Hz');
+});
+
+/* ============ 06 铃铛 ============ */
+var bell={
+  cv:$('#bellCv'),t:0,playing:true,laps:0,flash:0,
+  draw:function(now,dt){
+    if(this.playing)this.t+=dt;
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    ctx.clearRect(0,0,W,H);
+    var r=Math.min(H*.32,62),cy=H/2,x1=W*.26,x2=W*.74;
+    var fA=4,fB=4.2,thA=TAU*fA*this.t,thB=TAU*fB*this.t;
+    var lead=(fB-fA)*this.t,laps=Math.floor(lead);
+    if(laps>this.laps){this.laps=laps;this.flash=1;}
+    if(this.playing)this.flash=Math.max(0,this.flash-dt*2.2);
+    function dial(cx,name,hz,th,color){
+      ctx.strokeStyle=INK;ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(cx,cy-r-6);ctx.lineTo(cx,cy-r+3);ctx.stroke();
+      for(var k=1;k<=16;k++){
+        var a1=th-k*.10,a2=th-(k-1)*.10;
+        ctx.globalAlpha=.45*(1-k/16);ctx.strokeStyle=color;ctx.lineWidth=3.5;
+        ctx.beginPath();ctx.arc(cx,cy,r,a1,a2);ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+      var dx=cx+r*Math.cos(th),dy=cy+r*Math.sin(th);
+      ctx.fillStyle=color;ctx.beginPath();ctx.arc(dx,dy,7,0,TAU);ctx.fill();
+      ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.stroke();
+      ctx.font='15px '+KAI;ctx.fillStyle=INK;ctx.textAlign='center';
+      ctx.fillText(name+' · '+hz+' 圈/秒',cx,cy+r+24);
+    }
+    dial(x1,'A',200,thA,INK);
+    dial(x2,'B',210,thB,ORANGE);
+    var frac=lead%1;
+    ctx.strokeStyle='rgba(217,119,47,.5)';ctx.lineWidth=6;
+    ctx.beginPath();ctx.arc(x1,cy,r,thA,thA+TAU*frac);ctx.stroke();
+    var ax=x1+r*Math.cos(thA),ay=cy+r*Math.sin(thA);
+    var bx=x2+r*Math.cos(thB),by=cy+r*Math.sin(thB);
+    var flat=Math.abs(ay-by)<5;
+    ctx.setLineDash([4,5]);
+    ctx.strokeStyle=flat?'rgba(217,119,47,.85)':'rgba(35,32,27,.25)';
+    ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+    ctx.setLineDash([]);
+    if(this.flash>0){
+      ctx.globalAlpha=this.flash*.7;ctx.strokeStyle=ORANGE;ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(x1,cy,r+10+(1-this.flash)*26,0,TAU);ctx.stroke();
+      ctx.beginPath();ctx.arc(x2,cy,r+10+(1-this.flash)*26,0,TAU);ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+    $('#bellCap').textContent='第 '+this.laps+' 次重合 · B 已多跑 '+lead.toFixed(1)+' 圈 · 真实经过 '+(this.t/50).toFixed(2)+' s（慢放 50×）· 每次重合 = 真实 0.1 秒';
+  }
+};
+reg(bell);
+$('#bellBtn').addEventListener('click',function(e){
+  bell.playing=!bell.playing;
+  e.target.textContent=bell.playing?'⏸ 暂停':'▶ 继续';
+});
+$('#bellReset').addEventListener('click',function(){
+  bell.t=0;bell.laps=0;bell.flash=0;
+  $('#bellCap').textContent='第 0 次重合 · B 已多跑 0.0 圈 · 真实经过 0.00 s（慢放 50×）· 每次重合 = 真实 0.1 秒';
+});
+
+/* ============ 06 波形实验台 ============ */
+var wl={fA:200,fB:210,sA:true,sB:true,t0:0,cv:$('#waveLabCv'),
+  draw:function(now,dt){
+    this.t0+=dt*.35;
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    ctx.clearRect(0,0,W,H);
+    var T=.25,mid=H/2,u=H*.22,diff=Math.abs(this.fA-this.fB);
+    ctx.strokeStyle='rgba(35,32,27,.14)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,mid);ctx.lineTo(W,mid);ctx.stroke();
+    if(diff>.5&&diff<=80){
+      ctx.strokeStyle='rgba(217,119,47,.45)';ctx.setLineDash([3,5]);ctx.lineWidth=1.2;
+      var k0=Math.floor(this.t0*diff)-1,k1=Math.ceil((this.t0+T)*diff)+1;
+      for(var k=k0;k<=k1;k++){
+        var t=k/diff-this.t0;
+        if(t<0||t>T)continue;
+        var x=t/T*W;
+        ctx.beginPath();ctx.moveTo(x,mid-u*1.15);ctx.lineTo(x,mid+u*1.15);ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    if(diff>0){
+      var env=function(t){return Math.abs(Math.cos(TAU*diff/2*t));};
+      var nenv=function(t){return -Math.abs(Math.cos(TAU*diff/2*t));};
+      trace(ctx,{x0:0,x1:W,y:mid,half:u,fn:env,T:T,t0:this.t0,color:'rgba(217,119,47,.7)',width:1.6,dash:[6,5]});
+      trace(ctx,{x0:0,x1:W,y:mid,half:u,fn:nenv,T:T,t0:this.t0,color:'rgba(217,119,47,.7)',width:1.6,dash:[6,5]});
+    }
+    var fA=this.fA,fB=this.fB;
+    if(this.sA)trace(ctx,{x0:0,x1:W,y:mid,half:u,fn:function(t){return Math.sin(TAU*fA*t);},T:T,t0:this.t0,color:BLUE,width:1.3,alpha:.85});
+    if(this.sB)trace(ctx,{x0:0,x1:W,y:mid,half:u,fn:function(t){return Math.sin(TAU*fB*t);},T:T,t0:this.t0,color:ORANGE,width:1.3,alpha:.85});
+    trace(ctx,{x0:0,x1:W,y:mid,half:u,fn:function(t){return Math.sin(TAU*fA*t)+Math.sin(TAU*fB*t);},T:T,t0:this.t0,color:INK,width:2.4});
+  }
+};
+reg(wl);
+function wlUpdate(){
+  var d=Math.abs(wl.fA-wl.fB),avg=(wl.fA+wl.fB)/2;
+  $('#wlAv').textContent=wl.fA+' Hz';
+  $('#wlBv').textContent=wl.fB+' Hz';
+  $('#wlFormula').innerHTML='y<sub>A</sub>+y<sub>B</sub> = 2A·sin( 2π·<b>'+avg.toFixed(1)+'</b>·t )·cos( 2π·<b>'+(d/2).toFixed(1)+'</b>·t )';
+  $('#wlInfo').textContent='感知音高 (fA+fB)/2 = '+avg.toFixed(1)+' Hz · 差频 = '+d+' Hz → 包络周期 '+(d>0?(1/d).toFixed(3):'∞')+' s';
+  var band=bandOf(d);
+  $('#wlBand').innerHTML=band
+    ?('差频落在 <b style="color:'+band.color+'">'+band.name+'</b>')
+    :(d===0?'两波同频 —— 没有包络，听感是一个纯音':'差频小于 0.5Hz —— 几乎听不出起伏');
+}
+$('#wlA').addEventListener('input',function(e){wl.fA=+e.target.value;wlUpdate();});
+$('#wlB').addEventListener('input',function(e){wl.fB=+e.target.value;wlUpdate();});
+$('#wlTA').addEventListener('click',function(){wl.sA=!wl.sA;this.classList.toggle('on',wl.sA);});
+$('#wlTB').addEventListener('click',function(){wl.sB=!wl.sB;this.classList.toggle('on',wl.sB);});
+wlUpdate();
+
+/* ============ 07 播放器 ============ */
+var scope={
+  cv:$('#scopeCv'),buf:new Float32Array(2048),
+  draw:function(now){
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(35,32,27,.14)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+    if(Engine.playing&&Engine.nodes){
+      Engine.nodes.an.getFloatTimeDomainData(this.buf);
+      ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();
+      var N=this.buf.length;
+      for(var i=0;i<N;i+=2){
+        var x=i/N*W,y=H/2-this.buf[i]*H*.62;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }else{
+      var fA=Engine.st.fA,fB=Engine.st.fB;
+      trace(ctx,{x0:0,x1:W,y:H/2,half:H*.2,fn:function(t){return Math.sin(TAU*fA*t)+Math.sin(TAU*fB*t);},
+        T:2048/44100,t0:now,color:INK,width:1.6});
+    }
+  }
+};
+reg(scope);
+
+var envStrip={
+  cv:$('#envCv'),led:$('#beatLed'),buf:new Float32Array(2048),hist:[],
+  draw:function(now){
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    var diff=Math.abs(Engine.st.fA-Engine.st.fB),v;
+    if(Engine.playing&&Engine.nodes){
+      Engine.nodes.an.getFloatTimeDomainData(this.buf);
+      var s=0;
+      for(var i=0;i<this.buf.length;i++)s+=this.buf[i]*this.buf[i];
+      v=Math.sqrt(s/this.buf.length)/(Engine.st.vol*1.45);
+    }else{
+      v=Math.abs(Math.cos(TAU*diff/2*now));
+    }
+    v=clamp(v,0,1);
+    this.hist.push({t:now,v:v});
+    var t0=now-2;
+    while(this.hist.length&&this.hist[0].t<t0)this.hist.shift();
+    ctx.clearRect(0,0,W,H);
+    ctx.beginPath();ctx.moveTo(0,H);
+    for(var j=0;j<this.hist.length;j++){
+      var p=this.hist[j],x=(p.t-t0)/2*W;
+      ctx.lineTo(x,H-2-p.v*(H-8));
+    }
+    ctx.lineTo(W,H);ctx.closePath();
+    ctx.fillStyle='rgba(217,119,47,.18)';ctx.fill();
+    ctx.strokeStyle=ORANGE;ctx.lineWidth=1.6;ctx.stroke();
+    this.led.style.opacity=(.15+v*.85).toFixed(3);
+    this.led.style.boxShadow='0 0 '+(6+v*16).toFixed(0)+'px rgba(217,119,47,'+(.3+v*.6).toFixed(2)+')';
+  }
+};
+reg(envStrip);
+
+/* --- UI 同步 --- */
+function syncAll(){
+  var st=Engine.st,diff=Math.abs(st.fA-st.fB);
+  $('#pA').value=Math.round(st.fA);$('#pB').value=Math.round(st.fB);
+  $('#pAv').textContent=Math.round(st.fA)+' Hz';
+  $('#pBv').textContent=Math.round(st.fB)+' Hz';
+  $('#pVol').value=Math.round(st.vol*100);
+  $('#pVolv').textContent=Math.round(st.vol*100)+'%';
+  $('#pDiff').textContent=(Math.round(diff*10)/10);
+  $$('#modeSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===st.mode);});
+  var band=bandOf(diff);
+  $('#pBand').textContent=band?band.name:'无差频（纯音）';
+  $('#pBand').style.color=band?band.color:INK2;
+  $$('#bandRow .band').forEach(function(b){b.classList.toggle('on',!!band&&b.dataset.b===band.id);});
+  $('#envNote').textContent='· 包络频率 = '+((Math.round(diff*10)/10))+' Hz';
+  var forkActive=Engine.playing&&st.src==='fork';
+  var entActive=Engine.playing&&st.src==='entrain';
+  $('#playBtn').textContent=(Engine.playing&&st.src==='player')?'■ 停止':'▶ 播放';
+  $('#entStart').textContent=entActive?'▶ 夹带中…（正在发声）':'▶ 开始夹带（有声）';
+  $('#entReset').textContent=entActive?'■ 停止并重置':'↺ 重置';
+  $('#forkPlay').textContent=forkActive?'■ 停止':'▶ 试听这段「嗡嗡」声（需耳机）';
+  $('#forkSvg').classList.toggle('playing',forkActive);
+  $('#isoPlay').textContent=IsoEngine.playing?'■ 停止':'▶ 试听等时音（外放即可）';
+  if(st.src==='fork'){
+    $('#forkA').value=Math.round(st.fA);$('#forkB').value=Math.round(st.fB);
+    fork.A=Math.round(st.fA);fork.B=Math.round(st.fB);fork.update();
+  }
+  var any=Engine.playing||IsoEngine.playing;
+  $('#pill').classList.toggle('show',any);
+  if(Engine.playing)$('#pillTxt').textContent=(st.mode==='binaural'?'双耳 ':'单声道 ')+Math.round(st.fA)+'/'+Math.round(st.fB)+'Hz · Δ'+(Math.round(diff*10)/10)+'Hz';
+  else if(IsoEngine.playing)$('#pillTxt').textContent='等时音 '+IsoEngine.st.fc+'Hz × '+IsoEngine.st.fm+'Hz';
+}
+Engine.on(syncAll);IsoEngine.on(syncAll);
+syncAll();
+
+$('#pA').addEventListener('input',function(e){Engine.set({fA:+e.target.value,src:'player'});});
+$('#pB').addEventListener('input',function(e){Engine.set({fB:+e.target.value,src:'player'});});
+$('#pVol').addEventListener('input',function(e){Engine.set({vol:+e.target.value/100});});
+$$('#modeSeg button').forEach(function(b){
+  b.addEventListener('click',function(){Engine.set({mode:b.dataset.m});});
+});
+$$('[data-pre]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var map={theta:[200,206],alpha:[200,210],beta:[200,218]};
+    var p=map[b.dataset.pre];
+    Engine.set({fA:p[0],fB:p[1],src:'player'});
+  });
+});
+$('#playBtn').addEventListener('click',function(){
+  Engine.set({src:'player'});
+  Engine.toggle();
+  if(Engine.playing){
+    toast(Engine.st.mode==='binaural'
+      ?('🎧 请佩戴耳机：左耳 '+Math.round(Engine.st.fA)+'Hz · 右耳 '+Math.round(Engine.st.fB)+'Hz')
+      :'单声道模式：两个音都进双耳，外放即可听到「拍音」');
+  }
+});
+
+/* ============ 08 等时音 ============ */
+var iso={
+  cv:$('#isoCv'),fc:200,fm:10,
+  draw:function(now){
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    ctx.clearRect(0,0,W,H);
+    var T=.2,t0=now*.13,lh=H/3,fc=this.fc,fm=this.fm;
+    var lanes=[
+      {label:'① 载波 sin(2π·'+fc+'·t)',color:BLUE,width:1.6,
+       fn:function(t){return Math.sin(TAU*fc*t);}},
+      {label:'② 方波 Square(2π·'+fm+'·t) —— 只有 1（全开）和 0（全关）',color:ORANGE,width:1.8,
+       fn:function(t){return Math.sin(TAU*fm*t)>0?1:-1;}},
+      {label:'③ 相乘 = 一串「波包」（等时音）',color:INK,width:2.2,
+       fn:function(t){return (Math.sin(TAU*fm*t)>0?1:0)*Math.sin(TAU*fc*t);}}
+    ];
+    for(var i=0;i<lanes.length;i++){
+      var L=lanes[i],y=lh*i+lh/2+8;
+      ctx.font='13.5px '+KAI;ctx.fillStyle=i===2?INK:INK2;ctx.textAlign='left';
+      ctx.fillText(L.label,12,lh*i+18);
+      ctx.strokeStyle='rgba(35,32,27,.1)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+      trace(ctx,{x0:0,x1:W,y:y,half:lh*.28,fn:L.fn,T:T,t0:t0,color:L.color,width:L.width});
+    }
+  }
+};
+reg(iso);
+$('#isoFc').addEventListener('input',function(e){
+  iso.fc=+e.target.value;$('#isoFcv').textContent=iso.fc+' Hz';
+  IsoEngine.set({fc:iso.fc});
+});
+$('#isoFm').addEventListener('input',function(e){
+  iso.fm=+e.target.value;$('#isoFmv').textContent=iso.fm+' Hz';
+  IsoEngine.set({fm:iso.fm});
+});
+$('#isoPlay').addEventListener('click',function(){
+  IsoEngine.toggle();
+  if(IsoEngine.playing)toast('等时音：载波 '+iso.fc+'Hz，被 '+iso.fm+'Hz 的方波「开关」');
+});
+
+/* ============ 08 傅里叶 ============ */
+var fq={cv:$('#fourierCv'),n:5,
+  draw:function(){
+    var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
+    ctx.clearRect(0,0,W,H);
+    var split=W*.62,mid=H/2,half=H*.36;
+    ctx.strokeStyle='rgba(35,32,27,.2)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(split,8);ctx.lineTo(split,H-8);ctx.stroke();
+    trace(ctx,{x0:8,x1:split-8,y:mid,half:half*.9,
+      fn:function(t){return Math.sin(TAU*t)>0?1:-1;},
+      T:2,t0:0,color:'rgba(35,32,27,.3)',width:1.3,dash:[5,5]});
+    var ks=[],k;
+    for(k=1;k<=this.n;k+=2)ks.push(k);
+    var norm=0;
+    for(k=0;k<ks.length;k++)norm+=1/ks[k];
+    var ks2=ks;
+    trace(ctx,{x0:8,x1:split-8,y:mid,half:half*.9,
+      fn:function(t){
+        var s=0;
+        for(var j=0;j<ks2.length;j++)s+=Math.sin(TAU*ks2[j]*t)/ks2[j];
+        return s/norm*1.1;
+      },
+      T:2,t0:0,color:INK,width:2.2});
+    ctx.font='13px '+KAI;ctx.fillStyle=INK2;ctx.textAlign='left';
+    ctx.fillText('时域：正弦谐波叠加',12,18);
+    var sx0=split+20,sx1=W-14,base=H-26,maxh=H-60;
+    ctx.strokeStyle='rgba(35,32,27,.35)';ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(sx0,base);ctx.lineTo(sx1,base);ctx.stroke();
+    for(k=0;k<ks.length;k++){
+      var kk=ks[k],x=sx0+(kk/(this.n+2))*(sx1-sx0),h=(1/kk)*maxh;
+      ctx.strokeStyle=ORANGE;ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,base-h);ctx.stroke();
+      ctx.fillStyle=INK2;ctx.font='11px Georgia';ctx.textAlign='center';
+      ctx.fillText(kk===1?'f₀':(kk+'f₀'),x,base+15);
+    }
+    ctx.font='13px '+KAI;ctx.fillStyle=INK2;ctx.textAlign='left';
+    ctx.fillText('频谱：一根根「线」',sx0,18);
+  }
+};
+reg(fq);
+$('#fqN').addEventListener('input',function(e){
+  fq.n=+e.target.value;$('#fqNv').textContent=fq.n+' 个';
+});
+
+/* ============ 悬浮播放条 ============ */
+$('#pillStop').addEventListener('click',function(){Engine.stop();IsoEngine.stop();});
+
+/* ============ 主循环 ============ */
+var last=performance.now()/1000;
+function loop(ts){
+  var now=ts/1000,dt=clamp(now-last,0,.05);
+  last=now;
+  for(var i=0;i<comps.length;i++){
+    var c=comps[i];
+    if(vis(c.cv)){
+      try{c.draw(now,dt);}catch(e){}
+    }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
