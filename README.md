@@ -18,9 +18,22 @@
 
 ## 使用
 
-- 单文件 `index.html`，零依赖，直接用浏览器打开即可。
+- 单文件 `index.html` + `bgm.mp3`（背景音乐）+ `voice/`（50 段旁白 MP3 与时间轴 `manifest.json`），零依赖。
+- **背景音乐**：点击页面任意处即开始循环播放（Web Audio 无缝循环；本地 file:// 打开时回退到 `<audio loop>`），左下角 🎵 可关闭。播放演示或朗读时会自动压低音量。
+- **朗读**：左下角「朗读」从当前章节开始逐段配音，段落高亮、字幕逐句显示、页面自动跟随；再次点击停止。浏览器不支持时回退到系统语音合成。
 - 第 3 / 5 / 7 章的音频需**佩戴耳机**才有双耳差频效果；第 8 章等时音外放即可。
 - 请以舒适音量聆听；本页仅供科普演示，不构成医疗建议。
+
+## 重新生成旁白
+
+旁白文稿嵌在 `index.html` 的 `/*NARR_START*/ … /*NARR_END*/` 之间（单一数据源）。修改后运行：
+
+```bash
+pip install edge-tts
+python tools/gen_voice.py     # 生成 voice/*.mp3 + voice/manifest.json（含逐句时间轴）
+```
+
+当前音色：`zh-CN-XiaoxiaoNeural`（可在 `tools/gen_voice.py` 顶部修改 `VOICE` / `RATE`）。
 
 ## 参考
 
