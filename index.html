@@ -321,7 +321,6 @@ footer p b{color:var(--text-2);font-weight:500}
     <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#111" stroke="none"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="wave" d="M17.6 7a7 7 0 0 1 0 10"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
   </button>
 </div>
-<div id="subtitle" aria-live="polite"></div>
 
 <header id="hero">
   <div class="hero-inner">
@@ -900,6 +899,23 @@ var IsoEngine={
 };
 
 /* ============ 背景音乐（独立通道 1：专用 AudioContext，无缝循环） ============ */
+/* 把解码后的 MP3 做成真正无缝的循环缓冲：裁掉首尾静音，并把结尾与开头做等功率交叉淡化 */
+function makeLoopBuffer(ctx,buf,xfMs){
+  var ch=buf.numberOfChannels,sr=buf.sampleRate,n=buf.length;
+  var d0=buf.getChannelData(0),thr=0.004,a=0,b=n-1,i,k,c,t;
+  while(a<n&&Math.abs(d0[a])<thr)a++;
+  while(b>a&&Math.abs(d0[b])<thr)b--;
+  if(b-a<sr*0.5)return buf;
+  var xf=Math.min(Math.round(sr*xfMs/1000),Math.floor((b-a+1)/4));
+  var len=(b-a+1)-xf;
+  var out=ctx.createBuffer(ch,len,sr);
+  for(c=0;c<ch;c++){
+    var src=buf.getChannelData(c),dst=out.getChannelData(c);
+    for(i=0;i<len;i++)dst[i]=src[a+i];
+    for(k=0;k<xf;k++){t=k/xf;dst[len-xf+k]=dst[len-xf+k]*Math.cos(t*Math.PI/2)+src[a+k]*Math.sin(t*Math.PI/2);}
+  }
+  return out;
+}
 var BGM={
   on:false,buf:null,src:null,gain:null,ctx:null,el:null,loading:false,duck:1,vol:0.32,toastShown:false,
   init:function(){
@@ -912,9 +928,9 @@ var BGM={
         var c=new AC({latencyHint:'playback'});              // 独立通道 + 大缓冲：抗主线程卡顿
         self.ctx=c;
         self.gain=c.createGain();self.gain.gain.value=0;self.gain.connect(c.destination);
-        return c.decodeAudioData(ab);
+        return c.decodeAudioData(ab).then(function(buf){self.buf=makeLoopBuffer(c,buf,40);});
       })
-      .then(function(buf){self.buf=buf;self.loading=false;})
+      .then(function(){self.loading=false;})
       .catch(function(e){
         self.loading=false;
         try{var a=new Audio('bgm.mp3');a.loop=true;a.preload='auto';self.el=a;}catch(e2){}
@@ -987,7 +1003,7 @@ BGM.ui();
   'float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
   'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);',
   '  return mix(mix(hash21(i),hash21(i+vec2(1.0,0.0)),f.x),mix(hash21(i+vec2(0.0,1.0)),hash21(i+vec2(1.0,1.0)),f.x),f.y);}',
-  'float fbm(vec2 p){float v=0.0;float a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=0.5;}return v;}',
+  'float fbm(vec2 p){float v=0.0;float a=0.5;for(int i=0;i<3;i++){v+=a*noise(p);p*=2.03;a*=0.5;}return v;}',
   'void main(){',
   '  vec2 uv=gl_FragCoord.xy/uRes;float aspect=uRes.x/uRes.y;',
   '  vec2 p=vec2(uv.x*aspect,uv.y);',
@@ -1047,7 +1063,7 @@ BGM.ui();
   var uRes=gl.getUniformLocation(prog,'uRes'),uTime=gl.getUniformLocation(prog,'uTime'),uPtr=gl.getUniformLocation(prog,'uPtr');
   var W=0,H=0;
   function resize(){
-    var dpr=Math.min(window.devicePixelRatio||1,1.25);                          // DPR 钳制
+    var dpr=Math.min(window.devicePixelRatio||1,1)*0.75;                       // 内部 0.75x 渲染后由 CSS 放大：软焦场无损观感、GPU 负载更低
     var w=Math.max(2,Math.floor(window.innerWidth*dpr)),h=Math.max(2,Math.floor(window.innerHeight*dpr));
     if(w!==W||h!==H){W=w;H=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h);gl.uniform2f(uRes,w,h);}
   }
@@ -1196,30 +1212,14 @@ var Narr={
   highlight:function(el){
     if(this.curEl&&this.curEl!==el)this.curEl.classList.remove('speaking');
     this.curEl=el;
-    if(el){el.classList.add('speaking');el.scrollIntoView({block:'center',behavior:'smooth'});}
+    if(el){el.classList.add('speaking');}                                   // 只高亮，不自动滚动
   },
-  subtitle:function(txt){
-    var s=document.getElementById('subtitle');
-    if(!s)return;
-    if(txt){s.textContent=txt;s.classList.add('show');}else{s.classList.remove('show');}
-  },
+  subtitle:function(txt){},                                                   // 字幕已移除
   stopSrc:function(){
     if(this.timer){cancelAnimationFrame(this.timer);this.timer=null;}
     if(this.src){try{this.src.onended=null;this.src.stop();}catch(e){}this.src=null;}
   },
-  runSubtitle:function(){
-    var self=this,ss=this.curSeg?this.curSeg.sentences:[],si=-1;
-    if(this.timer)return;
-    function tick(){
-      if(!self.on||!self.src){self.timer=null;return;}
-      var t=self.ctx.currentTime-self.startAt;
-      var k=-1;
-      for(var j=0;j<ss.length;j++){if(t>=ss[j].start-0.08)k=j;else break;}
-      if(k!==si){si=k;if(k>=0)self.subtitle(ss[k].text);}
-      self.timer=requestAnimationFrame(tick);
-    }
-    this.timer=requestAnimationFrame(tick);
-  },
+  runSubtitle:function(){},                                                  // 不再逐句刷新字幕
   playIdx:function(i){
     var self=this;
     if(!this.on)return;
