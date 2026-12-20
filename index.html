@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>α 音乐 · 深度专注/助眠音乐的原理 — 交互式图解</title>
 <meta name="description" content="从 860 亿个神经元到一条三角函数：交互式拆解 α 波音乐（双耳差频）的原理，内含可发声的双耳差频发生器。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b1513; --bg-2:#0f1b18; --panel:rgba(255,255,255,.035);
@@ -14,11 +12,11 @@
   --ink:#ece7d9; --text:#c9c4b6; --text-2:#9fb0a9; --meta:#6f837c;
   --amber:#e39a3b; --amber-2:#f2c27a; --teal:#7cc4b3; --blue:#86b9d8; --red:#e0705a;
   --orange:#e39a3b;
-  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --serif:"PingFang SC","Microsoft YaHei UI Light","Microsoft YaHei Light","Microsoft YaHei","Noto Sans SC",sans-serif;
   --display:Georgia,"Playfair Display","Times New Roman",serif;
-  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --mono:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
   --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",Helvetica,Arial,sans-serif;
-  --kai:"Kaiti SC","KaiTi","STKaiti","BiauKai","DFKai-SB",serif;
+  --kai:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
   --song:"Songti SC","SimSun","STSong",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -300,6 +298,31 @@ footer p b{color:var(--text-2);font-weight:500}
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* ---------- 文字：黑白样式（参考最初的《信任的进化》） ---------- */
+.logo i,.hl-o,.hl-b,.qa .q,.bigconcept .arrow,.frm b,.frm-annot b,.note-mso b,.hp-warn b,.diffbox b,.step::before,
+.btn:hover,.music-toggle:hover,.music-toggle.on,.music-toggle.on svg path,.narr-toggle:hover,.narr-toggle.on,.narr-toggle.on svg path,
+.side-index a.on,.hero-info .stats b{color:var(--ink)}
+.probe-read b{color:var(--bg);font-weight:700}
+.music-toggle:hover,.music-toggle.on,.narr-toggle:hover,.narr-toggle.on,.btn:hover{border-color:var(--ink)}
+.music-toggle.on svg path,.narr-toggle.on svg path{stroke:var(--ink);fill:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#0b1513}
+.btn.primary:hover{background:#fff;border-color:#fff;color:#0b1513}
+.hero-title h1 .grad{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink);font-weight:600;padding-right:.1em}
+.story-annot,.marginnote,.step::before,.note-mso,.hp-warn{border-color:var(--line-2)}
+.marginnote{background:rgba(255,255,255,.03)}
+.note-o,.bigconcept em{color:var(--text-2)}
+.band.on{border-color:var(--ink);color:var(--ink)}
+.u,.ub{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8Q15 2 30 7T60 7T90 7T118 5' fill='none' stroke='%23ece7d9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.hero-draw text{font-family:var(--sans);letter-spacing:0}
+.chap-label,.status,.kicker,.hero-bottom,.hero-info h5,.hero-info .stats,.board::after,.scopelabel,.quote .cite,.side-index a,
+.frm-annot,.ctl-row label,.seg button,.btn,.band,.narr-toggle,.hero-hint,#pill,#toast,footer p,.cmp td:first-child,.beatled-wrap,.fork-svg text{letter-spacing:.02em}
+.kicker{letter-spacing:.18em}
+.next-btn{display:block;width:max-content;margin:44px auto 0;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line-2);padding:9px 26px;border-radius:2px;transition:.2s}
+.next-btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.chap-label{letter-spacing:.2em}
+.hero-bottom{letter-spacing:.1em}
+
 @media(prefers-reduced-motion:reduce){
   .reveal{transition:none;opacity:1;transform:none}
   .u,.ub{transition:none;background-size:100% .4em}
@@ -402,7 +425,7 @@ footer p b{color:var(--text-2);font-weight:500}
       </div>
       <div class="wave-card c-theta" data-w="theta">
         <div class="wname">θ 波</div><div class="whz">4 – 8 Hz</div>
-        <div class="wdesc">深度放松、冥想、浅睡（原视频没来得及写完的一行，帮你补上）</div>
+        <div class="wdesc">深度放松、冥想、浅睡</div>
       </div>
     </div>
     <div class="board">
@@ -518,20 +541,21 @@ footer p b{color:var(--text-2);font-weight:500}
   </div>
 </section>
 <!-- 06 -->
-<section class="sec" id="s6" data-title="06 铃铛与公式">
+<section class="sec" id="s6" data-title="06 转盘与公式">
   <div class="wrap reveal">
-    <div class="chap-label">06 · 铃铛与公式</div>
-    <h2>从两个铃铛，到一条公式</h2>
-    <p class="body">了解了「双耳差频」的原理，我们就可以研究 α 音乐的频率是如何计算的了。我们先来想象有两个铃铛：</p>
+    <div class="chap-label">06 · 转盘与公式</div>
+    <h2>从两个转盘，到一条公式</h2>
+    <p class="body">了解了「双耳差频」的原理，我们就可以研究 α 音乐的频率是如何计算的了。我们先来想象有两个转盘：</p>
     <div class="board">
       <div class="ctl-row">
-        <label>两个铃铛</label>
+        <label>两个转盘（慢放 400×）</label>
         <span style="flex:1"></span>
+        <button class="btn small" id="bellNext">⏭ 下一次重合</button>
         <button class="btn small" id="bellBtn">⏸ 暂停</button>
         <button class="btn small" id="bellReset">↺ 重置</button>
       </div>
       <canvas id="bellCv"></canvas>
-      <div class="caption" id="bellCap">它们从同一时间开始转动……</div>
+      <div class="caption" id="bellCap">两个转盘从同一时间开始转动；空心小圆 = 对方转盘当前的角度</div>
     </div>
     <p class="body">它们从同一时间开始转。<b>B 每秒比 A 多跑 10 圈</b> → <span class="hl-o">每过 0.1 秒，B 比 A 多跑一整圈（再次重合）</span>。</p>
     <p class="body">将它类比到声波上——我们知道，波的形状是这样的：</p>
@@ -568,7 +592,7 @@ footer p b{color:var(--text-2);font-weight:500}
       <div class="step">
         <h4>代入 f<sub>A</sub> = 200，f<sub>B</sub> = 210</h4>
         <span class="frm">= 2A·sin( 2π·<b>205</b>·t ) · cos( 2π·<b>5</b>·t )</span>
-        <div class="note-o">↑ 205Hz 就是你「听到」的那个音；而每过 0.1 秒音量达到一次 max——和铃铛的重合周期完全一致！</div>
+        <div class="note-o">↑ 205Hz 就是你「听到」的那个音；而每过 0.1 秒音量达到一次 max——和转盘的重合周期完全一致！</div>
       </div>
       <div class="step">
         <h4>结论</h4>
@@ -602,7 +626,7 @@ footer p b{color:var(--text-2);font-weight:500}
   <div class="wrap reveal">
     <div class="chap-label">07 · 双耳差频发生器</div>
     <h2>亲手聆听 · 双耳差频发生器</h2>
-    <div class="hp-warn">🎧 <b>请佩戴耳机。</b>双耳差频只有在「左右耳分别接收不同频率」时才会产生——它是大脑替你合成的第三个声音。</div>
+    <div class="hp-warn"><span>🎧 <b>请佩戴耳机。</b>双耳差频只有在「左右耳分别接收不同频率」时才会产生——它是大脑替你合成的第三个声音。</span></div>
     <div class="board">
       <div class="player">
         <div class="p-left">
@@ -719,7 +743,7 @@ var $=function(s){return document.querySelector(s);};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
 var TAU=Math.PI*2;
 function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
-var KAI='"Kaiti SC","KaiTi","STKaiti",serif';
+var KAI='"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif';
 var INK='#ece7d9',INK2='#9fb0a9',ORANGE='#e39a3b',BLUE='#86b9d8',TEAL='#7cc4b3';
 
 function fitCanvas(cv){
@@ -767,6 +791,10 @@ $$('.reveal').forEach(function(el){io.observe(el);});
     nav.appendChild(a);
   });
   document.body.appendChild(nav);
+  for(var i=0;i<secs.length-1;i++){
+    var b=document.createElement('a');b.className='next-btn';b.href='#'+secs[i+1].id;b.textContent='下一章 ↓';
+    secs[i].querySelector('.wrap').appendChild(b);
+  }
 })();
 var navLinks=$$('.side-index a');
 var secObs=new IntersectionObserver(function(es){
@@ -920,20 +948,25 @@ var IsoEngine={
   toggle:function(){this.playing?this.stop():this.start();}
 };
 
-/* ============ 背景音乐（无缝循环） ============ */
+/* ============ 背景音乐（独立通道 1：专用 AudioContext，无缝循环） ============ */
 var BGM={
-  on:false,buf:null,src:null,gain:null,loading:false,duck:1,vol:0.32,toastShown:false,
+  on:false,buf:null,src:null,gain:null,ctx:null,el:null,loading:false,duck:1,vol:0.32,toastShown:false,
   init:function(){
     var self=this;
     if(this.buf||this.el||this.loading)return Promise.resolve();
     this.loading=true;
     return fetch('bgm.mp3').then(function(r){return r.arrayBuffer();})
-      .then(function(ab){var c=getCtx();self.gain=c.createGain();self.gain.gain.value=0;self.gain.connect(c.destination);return c.decodeAudioData(ab);})
+      .then(function(ab){
+        var AC=window.AudioContext||window.webkitAudioContext;
+        var c=new AC({latencyHint:'playback'});              // 独立通道 + 大缓冲：抗主线程卡顿
+        self.ctx=c;
+        self.gain=c.createGain();self.gain.gain.value=0;self.gain.connect(c.destination);
+        return c.decodeAudioData(ab);
+      })
       .then(function(buf){self.buf=buf;self.loading=false;})
       .catch(function(e){
-        // file:// 或解码失败：回退到 <audio loop> 元素
         self.loading=false;
-        try{var a=new Audio('bgm.mp3');a.loop=true;a.preload='auto';self.el=a;}catch(e2){console.warn('BGM fallback failed',e2);}
+        try{var a=new Audio('bgm.mp3');a.loop=true;a.preload='auto';self.el=a;}catch(e2){}
       });
   },
   start:function(){
@@ -944,12 +977,13 @@ var BGM={
       if(!self.on)return;
       if(self.el){
         self.el.volume=clamp(self.vol*self.duck,0,1);
-        var p=self.el.play();if(p&&p.catch)p.catch(function(){});
+        var p0=self.el.play();if(p0&&p0.catch)p0.catch(function(){});
         if(!self.toastShown){self.toastShown=true;toast('♪ 背景音乐已开启并循环播放 · 左下角可随时关闭');}
         return;
       }
-      if(!self.buf)return;
-      var c=_ctx;
+      if(!self.buf||!self.ctx)return;
+      var c=self.ctx;
+      if(c.state==='suspended'){var pr=c.resume();if(pr&&pr.catch)pr.catch(function(){});}
       if(!self.src){
         var s=c.createBufferSource();s.buffer=self.buf;s.loop=true;s.connect(self.gain);s.start();self.src=s;
       }
@@ -960,14 +994,14 @@ var BGM={
   stop:function(){
     this.on=false;
     if(this.el)this.el.pause();
-    if(this.gain&&_ctx)this.gain.gain.setTargetAtTime(0,_ctx.currentTime,0.25);
+    if(this.gain&&this.ctx)this.gain.gain.setTargetAtTime(0,this.ctx.currentTime,0.25);
     this.ui();
   },
   toggle:function(){this.on?this.stop():this.start();},
   setDuck:function(d){
     this.duck=d;
     if(this.el)this.el.volume=clamp(this.vol*d,0,1);
-    if(this.gain&&_ctx&&this.on)this.gain.gain.setTargetAtTime(this.vol*d,_ctx.currentTime,0.35);
+    if(this.gain&&this.ctx&&this.on)this.gain.gain.setTargetAtTime(this.vol*d,this.ctx.currentTime,0.35);
   },
   ui:function(){
     var b=document.getElementById('musicToggle');
@@ -990,7 +1024,7 @@ BGM.ui();
   var cv=document.getElementById('bgField');
   if(!cv)return;
   var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var PERIOD=2.8;                                            // 每隔 2.8s 诞生一枚琥珀环
+  var PERIOD=6.5;                                            // 每隔 6.5s 诞生一枚琥珀环（极慢）
   var gl=null;
   try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'})||cv.getContext('experimental-webgl');}catch(e){}
   function fallback(){document.body.classList.add('no-webgl');cv.style.display='none';}
@@ -1006,16 +1040,19 @@ BGM.ui();
   'void main(){',
   '  vec2 uv=gl_FragCoord.xy/uRes;float aspect=uRes.x/uRes.y;',
   '  vec2 p=vec2(uv.x*aspect,uv.y);',
-  '  vec2 c=vec2(0.53*aspect,0.56)+(uPtr-vec2(0.5))*vec2(0.03*aspect,0.03);',   // 指针微漂移
-  '  vec2 q=p-c;float r=length(q);',
-  '  float n=fbm(q*2.4+vec2(uTime*0.025,-uTime*0.02));',                       // 有机扰动
-  '  float rr=r+0.03*n;',
-  '  float bands=0.5+0.5*sin(rr*26.0-uTime*0.55);bands=pow(bands,2.4);',      // 青色底纹：缓慢向外漂移
-  '  float breathe=0.5+0.5*sin(uTime*0.3);',                                   // 慢呼吸
+  '  vec2 c=vec2(0.53*aspect,0.56)+(uPtr-vec2(0.5))*vec2(0.11*aspect,0.11);',  // 圆心随鼠标方向偏移
+  '  vec2 q=p-c;float r=length(q);float ang=atan(q.y,q.x);',
+  '  float n=fbm(q*2.4+vec2(uTime*0.006,-uTime*0.005));',                      // 极慢的有机扰动
+  '  float rr=r+0.03*n+0.018*sin(ang*7.0+uTime*0.04)+0.012*sin(ang*13.0-uTime*0.05)+0.008*sin(ang*23.0+r*9.0);', // 非正圆：角向花纹
+  '  float bands=0.5+0.5*sin(rr*26.0-uTime*0.10);bands=pow(bands,2.4);',      // 青色底纹：非常缓慢地向外漂移
+  '  float spokes=0.5+0.5*sin(ang*28.0+sin(rr*6.0)*1.5);spokes=pow(spokes,6.0);',   // 细密辐条花纹
+  '  float petals=0.5+0.5*sin(ang*6.0+rr*18.0-uTime*0.07);petals=pow(petals,4.0);',  // 花瓣状干涉纹
+  '  float breathe=0.5+0.5*sin(uTime*0.10);',                                  // 极慢呼吸
   '  float fall=exp(-rr*1.4);',
   '  vec3 base=vec3(0.030,0.070,0.064);vec3 teal=vec3(0.52,0.76,0.70);',
-  '  vec3 col=base+teal*bands*fall*(0.20+0.08*breathe);',
-  '  float SPEED=0.24;float LIFE=7.0;float PERIOD=2.8;',                       // 琥珀扩散环：周期诞生、向外扩散、变宽变淡
+  '  vec3 col=base+teal*bands*fall*(0.20+0.08*breathe)*(0.72+0.28*n);',
+  '  col+=teal*(spokes*0.04+petals*0.03)*fall;',                            // 花纹只在环带内隐约显现
+  '  float SPEED=0.085;float LIFE=18.0;float PERIOD=6.5;',                    // 琥珀扩散环：极慢诞生、极慢扩散、变宽变淡
   '  float idx=floor(uTime/PERIOD);float amberAcc=0.0;',
   '  for(int k=0;k<4;k++){',
   '    float age=uTime-(idx-float(k))*PERIOD;',
@@ -1023,18 +1060,18 @@ BGM.ui();
   '    float rad=age*SPEED+0.05;',
   '    float w=0.012+rad*0.05;',
   '    float ring=exp(-pow((rr-rad)/w,2.0));',
-  '    float fade=1.0-age/LIFE;fade*=fade;',
+  '    float fade=1.0-age/LIFE;fade*=fade;fade*=smoothstep(0.0,2.5,age);',   // 新环淡入
   '    amberAcc+=ring*fade*(0.55+0.45*breathe);',
   '  }',
   '  vec3 amber=vec3(0.96,0.64,0.26);',
-  '  col+=amber*amberAcc*0.6;',
-  '  col+=teal*exp(-rr*5.0)*0.08;',                                            // 中心柔光
+  '  col+=amber*amberAcc*0.20;',
+  '  col+=teal*exp(-rr*5.0)*0.04;',                                            // 中心柔光
   '  col*=1.0-0.6*smoothstep(0.55,1.3,length((uv-vec2(0.5))*vec2(aspect*0.85,1.0)));', // 暗角
-  '  float cell=0.045;vec2 g=p/cell;g.y-=uTime*0.01;vec2 id=floor(g);vec2 f=fract(g)-0.5;', // 光点：稀疏、缓慢上升
+  '  float cell=0.045;vec2 g=p/cell;g.y-=uTime*0.0035;vec2 id=floor(g);vec2 f=fract(g)-0.5;', // 光点：稀疏、缓慢上升
   '  float h=hash21(id);float has=step(h,0.06);',
   '  vec2 off=vec2(hash21(id+1.3),hash21(id+2.7))*0.6-0.3;',
   '  float d=length(f-off);float dt=smoothstep(0.05,0.015,d);',
-  '  float tw=0.5+0.5*sin(uTime*(0.7+h)+h*6.28);',
+  '  float tw=0.5+0.5*sin(uTime*(0.3+h*0.5)+h*6.28);',
   '  float isA=step(0.78,hash21(id+5.1));',
   '  col+=mix(vec3(0.75,0.88,0.84),amber,isA)*dt*has*(0.3+0.7*tw)*0.6;',
   '  col+=(hash21(gl_FragCoord.xy+fract(uTime)*100.0)-0.5)*0.018;',            // 颗粒
@@ -1058,7 +1095,7 @@ BGM.ui();
   var uRes=gl.getUniformLocation(prog,'uRes'),uTime=gl.getUniformLocation(prog,'uTime'),uPtr=gl.getUniformLocation(prog,'uPtr');
   var W=0,H=0;
   function resize(){
-    var dpr=Math.min(window.devicePixelRatio||1,1.5);                          // DPR 钳制
+    var dpr=Math.min(window.devicePixelRatio||1,1.25);                          // DPR 钳制
     var w=Math.max(2,Math.floor(window.innerWidth*dpr)),h=Math.max(2,Math.floor(window.innerHeight*dpr));
     if(w!==W||h!==H){W=w;H=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h);gl.uniform2f(uRes,w,h);}
   }
@@ -1072,9 +1109,11 @@ BGM.ui();
     [logoDot,strike].forEach(function(el){if(el){el.classList.add('hit');}});
     clearTimeout(hitT);hitT=setTimeout(function(){[logoDot,strike].forEach(function(el){if(el)el.classList.remove('hit');});},520);
   }
-  var t0=performance.now(),raf=null,running=false;
+  var t0=performance.now(),raf=null,running=false,lastFrame=0;
   function frame(now){
     raf=null;
+    if(now-lastFrame<30){raf=requestAnimationFrame(frame);return;}   // ~30fps 上限
+    lastFrame=now;
     px+=(tx-px)*0.04;py+=(ty-py)*0.04;
     var t=reduce?1.4:(now-t0)/1000;
     gl.uniform1f(uTime,t);gl.uniform2f(uPtr,px,py);
@@ -1103,7 +1142,7 @@ var NARR=[
 {"id":"n2-1","sec":"s2","sel":"#s2 h2","text":"人处于不同状态时，电波的频率也各不相同。"},
 {"id":"n2-2","sec":"s2","sel":"#s2 .c-alpha","text":"α波，八到十二赫兹：放松、平静，容易产生灵感，记忆好。"},
 {"id":"n2-3","sec":"s2","sel":"#s2 .c-beta","text":"β波，十三到三十赫兹：高度集中、警觉，甚至焦虑。"},
-{"id":"n2-4","sec":"s2","sel":"#s2 .c-theta","text":"θ波，四到八赫兹：深度放松、冥想、浅睡。这是原视频没来得及写完的一行，这里帮你补上。"},
+{"id":"n2-4","sec":"s2","sel":"#s2 .c-theta","text":"θ波，四到八赫兹：深度放松、冥想、浅睡。"},
 {"id":"n2-5","sec":"s2","sel":"#s2 .board","text":"点击卡片切换，波形按真实频率慢放十倍演示。"},
 
 {"id":"n3-1","sec":"s3","sel":"#s3 h2","text":"脑波夹带。大脑为什么这么听话？"},
@@ -1123,8 +1162,8 @@ var NARR=[
 {"id":"n5-4","sec":"s5","sel":"#s5 .marginnote","text":"不妨反过来思考：如果一个人听到的不是单一声音，而是两个分离的音，可能提示神经系统存在损伤。"},
 {"id":"n5-5","sec":"s5","sel":"#s5 .board","text":"把两个音叉的频率设得极其接近、但并不相同，然后试听这段嗡嗡声。它不是耳朵里的物理叠加，而是大脑的杰作。请戴上耳机。"},
 
-{"id":"n6-1","sec":"s6","sel":"#s6 h2","text":"从两个铃铛，到一条公式。"},
-{"id":"n6-2","sec":"s6","sel":"#s6 p:nth-of-type(1)","text":"了解了双耳差频的原理，我们就可以研究α音乐的频率是如何计算的了。我们先来想象有两个铃铛。"},
+{"id":"n6-1","sec":"s6","sel":"#s6 h2","text":"从两个转盘，到一条公式。"},
+{"id":"n6-2","sec":"s6","sel":"#s6 p:nth-of-type(1)","text":"了解了双耳差频的原理，我们就可以研究α音乐的频率是如何计算的了。我们先来想象有两个转盘。"},
 {"id":"n6-3","sec":"s6","sel":"#s6 .board:first-of-type","text":"A一秒钟转两百圈，B一秒钟转两百一十圈。"},
 {"id":"n6-4","sec":"s6","sel":"#s6 p:nth-of-type(2)","text":"它们从同一时间开始转。B每秒比A多跑十圈，所以每过零点一秒，B就比A多跑一整圈，再次重合。"},
 {"id":"n6-5","sec":"s6","sel":"#s6 p:nth-of-type(3)","text":"将它类比到声波上。声波A一秒钟震动两百次，声波B一秒钟震动两百一十次。"},
@@ -1134,7 +1173,7 @@ var NARR=[
 {"id":"n6-9","sec":"s6","sel":"#s6 .step:nth-child(4)","text":"用神经科学来读懂这个式子。平均值，对应主观感知到的音高；差值，对应声波的脉冲频率，也就是嗡鸣的快慢。这不是物理平均，而是听觉系统在频率冲突下的妥协。"},
 {"id":"n6-10","sec":"s6","sel":"#s6 .quote","text":"正如奥斯特在一九七三年的《科学美国人》中所写：当双耳收到不同频率的声音时，大脑内部会合成第三个声音。这事实上是听觉系统在频率冲突下做出的妥协，而非单纯的物理平均。"},
 {"id":"n6-11","sec":"s6","sel":"#s6 .note-mso","text":"一个小知识：人类听觉系统中名为MSO的神经元，会推测两耳信号到达的时间差。只有两路脉冲同时抵达，它才会产生最大放电。"},
-{"id":"n6-12","sec":"s6","sel":"#s6 .step:nth-child(5)","text":"代入两百和两百一十：得到二A乘以sin，括号二π乘以二百零五乘以t；再乘以cos，括号二π乘以五乘以t。二百零五赫兹，就是你听到的那个音。每过零点一秒，音量达到一次最大值，和铃铛的重合周期完全一致。"},
+{"id":"n6-12","sec":"s6","sel":"#s6 .step:nth-child(5)","text":"代入两百和两百一十：得到二A乘以sin，括号二π乘以二百零五乘以t；再乘以cos，括号二π乘以五乘以t。二百零五赫兹，就是你听到的那个音。每过零点一秒，音量达到一次最大值，和转盘的重合周期完全一致。"},
 {"id":"n6-13","sec":"s6","sel":"#s6 .step:nth-child(6)","text":"结论：只要两个声波的频率相差十，相加后总能得到一个十赫兹的声波包络。"},
 {"id":"n6-14","sec":"s6","sel":"#s6 .wrap > .board:last-of-type","text":"拖动滑块，亲眼看包络如何出现。黑线是叠加波，橙色虚线是包络，也就是音量的起伏；竖虚线，是音量最大的时刻。"},
 
@@ -1156,15 +1195,43 @@ var NARR=[
 ];
 /*NARR_END*/
 
-/* ============ 朗读（配音）播放器 ============ */
+/* ============ 朗读（配音）播放器 —— 独立通道 2：专用 AudioContext + 预解码缓冲 ============ */
 var Narr={
-  on:false,idx:0,audio:null,manifest:null,curEl:null,useTTS:false,
+  on:false,idx:0,manifest:null,curEl:null,useTTS:false,
+  ctx:null,gain:null,buffers:{},loading:{},src:null,startAt:0,curSeg:null,timer:null,
+  ensureCtx:function(){
+    if(!this.ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      this.ctx=new AC({latencyHint:'playback'});
+      this.gain=this.ctx.createGain();this.gain.gain.value=1;this.gain.connect(this.ctx.destination);
+    }
+    if(this.ctx.state==='suspended'){var p=this.ctx.resume();if(p&&p.catch)p.catch(function(){});}
+    return this.ctx;
+  },
   load:function(){
     var self=this;
     if(this.manifest||this.useTTS)return Promise.resolve();
     return fetch('voice/manifest.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('manifest');return r.json();})
       .then(function(m){if(m&&m.segments&&m.segments.length===NARR.length)self.manifest=m;else self.useTTS=true;})
       .catch(function(){self.useTTS=true;});
+  },
+  loadBuf:function(i){
+    var self=this,seg=NARR[i];
+    if(this.buffers[seg.id])return Promise.resolve(this.buffers[seg.id]);
+    if(this.loading[seg.id])return this.loading[seg.id];
+    var c=this.ensureCtx();
+    var pr=fetch('voice/'+seg.id+'.mp3').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer();})
+      .then(function(ab){return c.decodeAudioData(ab);})
+      .then(function(buf){
+        self.buffers[seg.id]=buf;delete self.loading[seg.id];
+        Object.keys(self.buffers).forEach(function(k){                 // 滑动窗口：只保留当前段 ±2
+          for(var j=0;j<NARR.length;j++){if(NARR[j].id===k&&Math.abs(j-i)>2)delete self.buffers[k];}
+        });
+        return buf;
+      })
+      .catch(function(e){delete self.loading[seg.id];throw e;});
+    this.loading[seg.id]=pr;
+    return pr;
   },
   findStart:function(){
     var y=window.scrollY+window.innerHeight*0.45;
@@ -1184,6 +1251,23 @@ var Narr={
     if(!s)return;
     if(txt){s.textContent=txt;s.classList.add('show');}else{s.classList.remove('show');}
   },
+  stopSrc:function(){
+    if(this.timer){cancelAnimationFrame(this.timer);this.timer=null;}
+    if(this.src){try{this.src.onended=null;this.src.stop();}catch(e){}this.src=null;}
+  },
+  runSubtitle:function(){
+    var self=this,ss=this.curSeg?this.curSeg.sentences:[],si=-1;
+    if(this.timer)return;
+    function tick(){
+      if(!self.on||!self.src){self.timer=null;return;}
+      var t=self.ctx.currentTime-self.startAt;
+      var k=-1;
+      for(var j=0;j<ss.length;j++){if(t>=ss[j].start-0.08)k=j;else break;}
+      if(k!==si){si=k;if(k>=0)self.subtitle(ss[k].text);}
+      self.timer=requestAnimationFrame(tick);
+    }
+    this.timer=requestAnimationFrame(tick);
+  },
   playIdx:function(i){
     var self=this;
     if(!this.on)return;
@@ -1192,48 +1276,41 @@ var Narr={
     var seg=NARR[i],m=this.manifest?this.manifest.segments[i]:null;
     var el=document.querySelector(seg.sel);
     this.highlight(el);
-    updateDuck();
     if(this.useTTS||!m){
+      this.stopSrc();
       if(!('speechSynthesis' in window)){this.stop();toast('当前浏览器不支持语音朗读');return;}
       var u=new SpeechSynthesisUtterance(seg.text);u.lang='zh-CN';u.rate=0.95;
       var vs=speechSynthesis.getVoices().filter(function(v){return /^zh(-|_)/i.test(v.lang);});
       if(vs.length)u.voice=vs[0];
-      u.onend=function(){if(self.on)self.playIdx(i+1);};
+      u.onend=function(){if(self.on&&self.idx===i)self.playIdx(i+1);};
       u.onerror=function(){if(self.on)self.stop();};
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
       this.subtitle(seg.text);
       return;
     }
-    var a=new Audio('voice/'+seg.id+'.mp3');
-    this.audio=a;
-    var si=-1,ss=m.sentences||[];
-    a.ontimeupdate=function(){
-      var k=-1;
-      for(var j=0;j<ss.length;j++){if(a.currentTime>=ss[j].start-0.08)k=j;else break;}
-      if(k!==si){si=k;if(k>=0)self.subtitle(ss[k].text);}
-    };
-    a.onended=function(){if(self.on)self.playIdx(i+1);};
-    a.onerror=function(){self.useTTS=true;self.manifest=null;if(self.on)self.playIdx(i);};
-    var p=a.play();
-    if(p&&p.catch)p.catch(function(err){
-      if(!self.on)return;
-      if(err&&err.name==='NotAllowedError'){
-        // 不是文件问题，而是缺少用户手势：干净地停下并提示
-        self.stop();toast('浏览器要求先有一次点击才能发声：请再点一次「朗读」');
-      }else{
-        self.useTTS=true;self.manifest=null;self.playIdx(i);
-      }
-    });
+    this.stopSrc();
+    this.loadBuf(i).then(function(buf){
+      if(!self.on||self.idx!==i)return;
+      self.loadBuf(Math.min(i+1,NARR.length-1)).catch(function(){});     // 预取下一段，切章无缝
+      var c=self.ensureCtx();
+      var s=c.createBufferSource();s.buffer=buf;s.connect(self.gain);
+      s.onended=function(){if(self.on&&self.src===s)self.playIdx(i+1);};
+      s.start();
+      self.src=s;self.startAt=c.currentTime;self.curSeg=m;
+      self.runSubtitle();
+    }).catch(function(){self.useTTS=true;self.manifest=null;if(self.on)self.playIdx(i);});
   },
   start:function(){
     var self=this;
     this.on=true;this.ui();
+    this.ensureCtx();
+    updateDuck();
     this.load().then(function(){if(self.on)self.playIdx(self.findStart());});
   },
   stop:function(){
     this.on=false;
-    if(this.audio){this.audio.pause();this.audio=null;}
+    this.stopSrc();
     if('speechSynthesis' in window)speechSynthesis.cancel();
     if(this.curEl){this.curEl.classList.remove('speaking');this.curEl=null;}
     this.subtitle('');this.ui();updateDuck();
@@ -1416,7 +1493,7 @@ var spec={
     if(d<20){zone='次声波';note='人耳听不到的振动';}
     else if(d<=20000){zone='人耳可听';note='耳朵能听到的范围';}
     else{zone='超声波';note='蝙蝠与海豚的地盘';}
-    if(d>=8&&d<=12)note='<b style="color:#b4691c">α 波就住在这里</b> —— 可惜人耳听不到';
+    if(d>=8&&d<=12)note='<b>α 波就住在这里</b> —— 可惜人耳听不到';
     else if(d>12&&d<30)note='β 波频段（脑波 · 次声波）';
     else if(d>=4&&d<8)note='θ 波频段（脑波 · 次声波）';
     else if(d>=1&&d<4)note='δ 波频段（脑波 · 次声波）';
@@ -1465,54 +1542,66 @@ $('#forkPlay').addEventListener('click',function(){
   toast('🎧 请佩戴耳机：左耳 '+fork.A+'Hz · 右耳 '+fork.B+'Hz');
 });
 
-/* ============ 06 铃铛 ============ */
+/* ============ 06 转盘 ============ */
+var SANS='"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif';
+var MONO='"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif';
 var bell={
-  cv:$('#bellCv'),t:0,playing:true,laps:0,flash:0,
+  cv:$('#bellCv'),t:0,playing:true,laps:0,flash:0,fA:0.5,fB:0.525,   // A 每 2 秒一圈（慢放 400×）
   draw:function(now,dt){
     if(this.playing)this.t+=dt;
     var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
     ctx.clearRect(0,0,W,H);
-    var r=Math.min(H*.32,62),cy=H/2,x1=W*.26,x2=W*.74;
-    var fA=4,fB=4.2,thA=TAU*fA*this.t,thB=TAU*fB*this.t;
-    var lead=(fB-fA)*this.t,laps=Math.floor(lead);
+    var compact=W<560;
+    var r=Math.min(H*.34,compact?58:76),cy=H*.47,x1=compact?W*.27:W*.26,x2=compact?W*.73:W*.74;
+    var fA=this.fA,fB=this.fB;
+    var thA=TAU*fA*this.t,thB=TAU*fB*this.t;
+    var lead=(fB-fA)*this.t,laps=Math.floor(lead),frac=lead-laps;
     if(laps>this.laps){this.laps=laps;this.flash=1;}
-    if(this.playing)this.flash=Math.max(0,this.flash-dt*2.2);
-    function dial(cx,name,hz,th,color){
-      ctx.strokeStyle=INK;ctx.lineWidth=1.6;
-      ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(cx,cy-r-6);ctx.lineTo(cx,cy-r+3);ctx.stroke();
-      for(var k=1;k<=16;k++){
-        var a1=th-k*.10,a2=th-(k-1)*.10;
-        ctx.globalAlpha=.45*(1-k/16);ctx.strokeStyle=color;ctx.lineWidth=3.5;
-        ctx.beginPath();ctx.arc(cx,cy,r,a1,a2);ctx.stroke();
+    if(this.playing)this.flash=Math.max(0,this.flash-dt*1.1);
+    var self=this;
+    function dial(cx,th,thOther,name,hz,color){
+      ctx.save();
+      ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.fillStyle='rgba(255,255,255,.03)';ctx.fill();
+      ctx.strokeStyle='rgba(236,231,217,.42)';ctx.lineWidth=1.2;ctx.stroke();
+      ctx.beginPath();ctx.arc(cx,cy,r*.64,0,TAU);ctx.strokeStyle='rgba(236,231,217,.14)';ctx.stroke();
+      for(var i=0;i<20;i++){
+        var a=-Math.PI/2+i/20*TAU,l=(i%5===0)?11:5;
+        ctx.strokeStyle=(i===0)?'rgba(236,231,217,.85)':'rgba(236,231,217,.35)';ctx.lineWidth=(i===0)?1.8:1;
+        ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*(r-3),cy+Math.sin(a)*(r-3));ctx.lineTo(cx+Math.cos(a)*(r-3-l),cy+Math.sin(a)*(r-3-l));ctx.stroke();
       }
-      ctx.globalAlpha=1;
-      var dx=cx+r*Math.cos(th),dy=cy+r*Math.sin(th);
-      ctx.fillStyle=color;ctx.beginPath();ctx.arc(dx,dy,7,0,TAU);ctx.fill();
-      ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.stroke();
-      ctx.font='15px '+KAI;ctx.fillStyle=INK;ctx.textAlign='center';
-      ctx.fillText(name+' · '+hz+' 圈/秒',cx,cy+r+24);
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(th);
+      ctx.strokeStyle='rgba(236,231,217,.10)';ctx.lineWidth=1;
+      for(var k=0;k<5;k++){ctx.rotate(TAU/5);ctx.beginPath();ctx.moveTo(r*.22,0);ctx.lineTo(r*.95,0);ctx.stroke();}
+      ctx.restore();
+      var ao=thOther-Math.PI/2,ox=cx+Math.cos(ao)*r*.64,oy=cy+Math.sin(ao)*r*.64;
+      ctx.beginPath();ctx.arc(ox,oy,5.5,0,TAU);ctx.strokeStyle='rgba(236,231,217,.6)';ctx.lineWidth=1.4;ctx.stroke();
+      var a2=th-Math.PI/2,ex=cx+Math.cos(a2)*r*.95,ey=cy+Math.sin(a2)*r*.95;
+      ctx.strokeStyle=color;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
+      ctx.fillStyle=color;ctx.beginPath();ctx.arc(ex,ey,6.5,0,TAU);ctx.fill();
+      ctx.beginPath();ctx.arc(cx,cy,15,0,TAU);ctx.fillStyle='#0f1b18';ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();
+      ctx.fillStyle=color;ctx.font='600 13px '+SANS;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(name,cx,cy+1);
+      ctx.fillStyle=INK;ctx.font='600 15px '+SANS;ctx.fillText('转盘 '+name,cx,cy+r+28);
+      ctx.fillStyle=INK2;ctx.font='12px '+MONO;ctx.fillText(hz+' 转/秒',cx,cy+r+48);
+      ctx.restore();
+      return [ex,ey];
     }
-    dial(x1,'A',200,thA,INK);
-    dial(x2,'B',210,thB,ORANGE);
-    var frac=lead%1;
-    ctx.strokeStyle='rgba(227,154,59,.5)';ctx.lineWidth=6;
-    ctx.beginPath();ctx.arc(x1,cy,r,thA,thA+TAU*frac);ctx.stroke();
-    var ax=x1+r*Math.cos(thA),ay=cy+r*Math.sin(thA);
-    var bx=x2+r*Math.cos(thB),by=cy+r*Math.sin(thB);
-    var flat=Math.abs(ay-by)<5;
+    var tipA=dial(x1,thA,thB,'A',200,INK),tipB=dial(x2,thB,thA,'B',210,ORANGE);
+    // B 领先 A 的弧（画在 A 盘内环上，从 A 的角度到 B 的角度）
+    ctx.strokeStyle='rgba(227,154,59,.6)';ctx.lineWidth=6;
+    ctx.beginPath();ctx.arc(x1,cy,r*.64,thA-Math.PI/2,thA-Math.PI/2+TAU*frac);ctx.stroke();
+    // 两指针尖端连线（重合时变琥珀色）
     ctx.setLineDash([4,5]);
-    ctx.strokeStyle=flat?'rgba(227,154,59,.85)':'rgba(236,231,217,.25)';
-    ctx.lineWidth=1.4;
-    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.strokeStyle=Math.abs(tipA[1]-tipB[1])<4?'rgba(227,154,59,.9)':'rgba(236,231,217,.3)';ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(tipA[0],tipA[1]);ctx.lineTo(tipB[0],tipB[1]);ctx.stroke();ctx.setLineDash([]);
     if(this.flash>0){
       ctx.globalAlpha=this.flash*.7;ctx.strokeStyle=ORANGE;ctx.lineWidth=3;
       ctx.beginPath();ctx.arc(x1,cy,r+10+(1-this.flash)*26,0,TAU);ctx.stroke();
       ctx.beginPath();ctx.arc(x2,cy,r+10+(1-this.flash)*26,0,TAU);ctx.stroke();
       ctx.globalAlpha=1;
     }
-    $('#bellCap').textContent='第 '+this.laps+' 次重合 · B 已多跑 '+lead.toFixed(1)+' 圈 · 真实经过 '+(this.t/50).toFixed(2)+' s（慢放 50×）· 每次重合 = 真实 0.1 秒';
+    ctx.font='13px '+MONO;ctx.fillStyle=INK2;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    ctx.fillText('B 领先 A：'+(frac*100).toFixed(1)+'% 圈  ·  '+Math.round(frac*360)+'°',W/2,20);
+    $('#bellCap').textContent='第 '+this.laps+' 次重合 · B 领先 '+(frac*100).toFixed(1)+'% 圈 · 真实经过 '+(this.t/400).toFixed(2)+' s（慢放 400×）· 每次重合 = 真实 0.1 秒';
   }
 };
 reg(bell);
@@ -1522,7 +1611,11 @@ $('#bellBtn').addEventListener('click',function(e){
 });
 $('#bellReset').addEventListener('click',function(){
   bell.t=0;bell.laps=0;bell.flash=0;
-  $('#bellCap').textContent='第 0 次重合 · B 已多跑 0.0 圈 · 真实经过 0.00 s（慢放 50×）· 每次重合 = 真实 0.1 秒';
+  $('#bellCap').textContent='第 0 次重合 · B 领先 0.0% 圈 · 真实经过 0.00 s（慢放 400×）· 每次重合 = 真实 0.1 秒';
+});
+$('#bellNext').addEventListener('click',function(){
+  bell.t=(bell.laps+1)/(bell.fB-bell.fA)+0.0001;
+  if(!bell.playing){bell.playing=true;$('#bellBtn').textContent='⏸ 暂停';}
 });
 
 /* ============ 06 波形实验台 ============ */
@@ -1566,7 +1659,7 @@ function wlUpdate(){
   $('#wlInfo').textContent='感知音高 (fA+fB)/2 = '+avg.toFixed(1)+' Hz · 差频 = '+d+' Hz → 包络周期 '+(d>0?(1/d).toFixed(3):'∞')+' s';
   var band=bandOf(d);
   $('#wlBand').innerHTML=band
-    ?('差频落在 <b style="color:'+band.color+'">'+band.name+'</b>')
+    ?('差频落在 <b>'+band.name+'</b>')
     :(d===0?'两波同频 —— 没有包络，听感是一个纯音':'差频小于 0.5Hz —— 几乎听不出起伏');
 }
 $('#wlA').addEventListener('input',function(e){wl.fA=+e.target.value;wlUpdate();});
@@ -1646,7 +1739,7 @@ function syncAll(){
   $$('#modeSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===st.mode);});
   var band=bandOf(diff);
   $('#pBand').textContent=band?band.name:'无差频（纯音）';
-  $('#pBand').style.color=band?band.color:INK2;
+  $('#pBand').style.color='';
   $$('#bandRow .band').forEach(function(b){b.classList.toggle('on',!!band&&b.dataset.b===band.id);});
   $('#envNote').textContent='· 包络频率 = '+((Math.round(diff*10)/10))+' Hz';
   var forkActive=Engine.playing&&st.src==='fork';
@@ -1785,9 +1878,10 @@ function loop(ts){
   last=now;
   for(var i=0;i<comps.length;i++){
     var c=comps[i];
-    if(vis(c.cv)){
-      try{c.draw(now,dt);}catch(e){}
-    }
+    if(!vis(c.cv))continue;
+    if(c.lastT&&now-c.lastT<0.033)continue;          // 画布统一限到 ~30fps，降低主线程负载
+    var cdt=clamp(c.lastT?now-c.lastT:dt,0,0.1);c.lastT=now;
+    try{c.draw(now,cdt);}catch(e){}
   }
   requestAnimationFrame(loop);
 }
