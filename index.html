@@ -1051,26 +1051,37 @@ var BGM={
   },
   start:function(){
     var self=this;
-    if(this.on)return;
+    if(this.on){this.kick();return;}                                      // 已开启（例如自动播放被浏览器挂起）：借这次手势恢复
     this.on=true;this.ui();
-    if(window.__audioClaim)window.__audioClaim();
     this.init().then(function(){
       if(!self.on)return;
       if(self.el){
         self.el.volume=clamp(self.vol*self.duck,0,1);
-        if(!self.hidden){var p0=self.el.play();if(p0&&p0.catch)p0.catch(function(){});}
-        if(!self.toastShown){self.toastShown=true;toast('♪ 背景音乐已开启并循环播放 · 左下角可随时关闭');}
+        if(!self.hidden){var p0=self.el.play();if(p0&&p0.then)p0.then(function(){self.playingNotify();});if(p0&&p0.catch)p0.catch(function(){});}
         return;
       }
       if(!self.buf||!self.ctx)return;
       var c=self.ctx;
-      if(c.state==='suspended'){var pr=c.resume();if(pr&&pr.catch)pr.catch(function(){});}
+      if(c.state==='suspended'){var pr=c.resume();if(pr&&pr.then)pr.then(function(){if(self.on&&!self.hidden)self.playingNotify();});if(pr&&pr.catch)pr.catch(function(){});}
       if(!self.src){
         var s=c.createBufferSource();s.buffer=self.buf;s.loop=true;s.connect(self.gain);s.start();self.src=s;
       }
       self.gain.gain.setTargetAtTime(self.hidden?0:self.vol*self.duck,c.currentTime,0.6);
-      if(!self.toastShown){self.toastShown=true;toast('♪ 背景音乐已开启并循环播放 · 左下角可随时关闭');}
+      if(c.state==='running')self.playingNotify();
     });
+  },
+  playingNotify:function(){                                              // 真正出声时才弹顶部提示（只弹一次）
+    if(this.toastShown)return;
+    this.toastShown=true;
+    if(window.__audioClaim)window.__audioClaim();                         // 此刻才声明音频所有权，避免被拦截的空壳页面抢走音频
+    toast('♪ 背景音乐已开启并循环播放 · 左下角可随时关闭');
+  },
+  kick:function(){                                                       // 自动播放被浏览器挂起后，借一次用户手势恢复播放
+    var self=this;
+    if(this.el){ if(this.el.paused&&!this.hidden){var p=this.el.play();if(p&&p.then)p.then(function(){self.playingNotify();});if(p&&p.catch)p.catch(function(){});} return; }
+    if(!this.ctx)return;
+    if(this.ctx.state==='suspended'){var pr=this.ctx.resume();if(pr&&pr.then)pr.then(function(){if(self.on&&!self.hidden){self.gain.gain.setTargetAtTime(self.vol*self.duck,self.ctx.currentTime,0.4);self.playingNotify();}});if(pr&&pr.catch)pr.catch(function(){});}
+    else if(this.on&&!this.hidden){this.gain.gain.setTargetAtTime(this.vol*this.duck,this.ctx.currentTime,0.4);this.playingNotify();}
   },
   stop:function(){
     this.on=false;
@@ -1089,6 +1100,7 @@ var BGM={
     this.hidden=h;
     if(this.el){ if(h){this.el.pause();} else if(this.on){var p=this.el.play();if(p&&p.catch)p.catch(function(){});} return; }
     if(this.gain&&this.ctx)this.gain.gain.setTargetAtTime((h||!this.on)?0:this.vol*this.duck,this.ctx.currentTime,0.1);
+    if(!h&&this.on)this.kick();
   },
   ui:function(){
     var b=document.getElementById('musicToggle');
@@ -1118,8 +1130,10 @@ if(musicBtn){
 }
 var startBtn=document.getElementById('startBtn');
 if(startBtn)startBtn.addEventListener('click',function(){BGM.start();});
-document.addEventListener('pointerdown',function(){BGM.start();},{once:true});
-document.addEventListener('keydown',function(){BGM.start();},{once:true});
+document.addEventListener('pointerdown',function(){if(BGM.on)BGM.kick();},{once:true});
+document.addEventListener('keydown',function(){if(BGM.on)BGM.kick();},{once:true});
+document.addEventListener('touchstart',function(){if(BGM.on)BGM.kick();},{once:true,passive:true});
+BGM.start();                                                            // 一进页面就自动播放（被浏览器拦截时，首次任意点击/按键自动接上）
 BGM.ui();
 
 /* ============ 背景：WebGL 波纹场（琥珀扩散环 + 青色底纹 + 光点） ============ */
