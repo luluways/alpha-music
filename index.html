@@ -163,8 +163,8 @@ input[type=range]{accent-color:var(--amber);flex:1 1 160px;width:auto;min-width:
 .twosines figcaption{font-size:14px;color:var(--text-2);margin-top:8px;text-align:center}
 
 /* ---------- Steps & formulas ---------- */
-.steps{counter-reset:st;display:grid;gap:14px;margin:30px 0}
-.step{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:3px;padding:20px 22px 18px 74px}
+.steps{counter-reset:st;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:30px 0}
+.step{position:relative;min-width:0;background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:3px;padding:20px 22px 18px 74px}
 .step::before{counter-increment:st;content:counter(st);position:absolute;left:18px;top:20px;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--amber);border-radius:50%;color:var(--amber);font-family:var(--display);font-style:italic;font-size:18px}
 .step h4{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.03em;color:var(--ink);margin-bottom:8px}
 .frm{font-family:var(--display);font-style:italic;font-size:18px;background:transparent;border:1px dashed var(--line-2);border-radius:2px;padding:10px 18px;margin:10px 0;display:block;overflow-x:auto;white-space:nowrap;line-height:1.8;color:var(--ink)}
@@ -221,6 +221,10 @@ footer p b{color:var(--text-2);font-weight:500}
 .music-toggle:hover{border-color:var(--amber)}
 .music-toggle:active{transform:translateY(1px)}
 .music-toggle svg{width:24px;height:24px;display:block}
+.music-toggle svg path:not(.wave):not(.mute){fill:var(--ink);stroke:none}
+.music-toggle svg path.wave,.music-toggle svg path.mute{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.music-toggle.on svg path:not(.wave):not(.mute){fill:var(--ink)}
+.music-toggle.on svg path.wave,.music-toggle.on svg path.mute{stroke:var(--ink)}
 .music-toggle .wave{opacity:0;transition:opacity .3s}
 .music-toggle.on .wave{opacity:1;animation:wv 1.2s ease-in-out infinite}
 .music-toggle.on .wave:nth-child(3){animation-delay:.2s}
@@ -233,8 +237,10 @@ footer p b{color:var(--text-2);font-weight:500}
 .narr-toggle:hover{border-color:var(--amber)}
 .narr-toggle:active{transform:translateY(1px)}
 .narr-toggle.on{border-color:var(--amber);color:var(--amber)}
-.narr-toggle svg path{stroke:var(--ink);fill:var(--ink)}
-.narr-toggle.on svg path{stroke:var(--amber);fill:var(--amber)}
+.narr-toggle svg path:not(.w1):not(.w2){fill:var(--ink);stroke:none}
+.narr-toggle svg path.w1,.narr-toggle svg path.w2{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.narr-toggle.on svg path:not(.w1):not(.w2){fill:var(--ink)}
+.narr-toggle.on svg path.w1,.narr-toggle.on svg path.w2{stroke:var(--ink)}
 .narr-toggle:not(.on) .w1,.narr-toggle:not(.on) .w2{opacity:.35}
 .narr-toggle.on .w1{animation:wv 1.2s ease-in-out infinite}
 .narr-toggle.on .w2{animation:wv 1.2s ease-in-out .2s infinite}
@@ -272,6 +278,82 @@ footer p b{color:var(--text-2);font-weight:500}
 #isoCv{height:300px}
 #fourierCv{height:250px}
 @media(max-width:640px){#waveLabCv{height:270px}#isoCv{height:260px}#bellCv{height:230px}}
+
+
+/* ---------- 移动端适配 ---------- */
+#hero{min-height:100vh;min-height:100svh}
+@media(max-width:760px){
+  #hero{padding:84px 18px 112px}
+  .hero-inner{padding:10px}
+  .kicker{font-size:12.5px;padding:4px 14px;margin-bottom:22px}
+  h1{font-size:clamp(32px,9.2vw,46px);line-height:1.35}
+  .alpha-line{gap:12px;margin:6px 0 22px}
+  .alpha-line .glyph{font-size:clamp(60px,19vw,96px)}
+  .alpha-line .word{font-size:clamp(30px,9.4vw,44px)}
+  .hero-arrow{width:52px;margin-top:-10px}
+  .hero-sub{font-size:16px;line-height:1.8}
+  .hero-meta-line{font-size:13px;margin:20px 0 22px}
+  .hero-hint{font-size:12px}
+  .btn.big{font-size:13px;padding:11px 20px}
+  .hero-cta{gap:10px}
+  section.sec{padding:70px 16px}
+  h2{font-size:clamp(24px,7vw,32px);margin-bottom:22px}
+  p.body,.lead{font-size:16px;line-height:1.85}
+  .board{padding:12px;margin:26px -2px}
+  .board::after{display:none}
+  .caption{font-size:11.5px}
+  /* 控件行：标签独占一行，滑块占满 */
+  .ctl-row{gap:8px;margin:10px 0}
+  .ctl-row label{flex:0 0 auto;font-size:12px}
+  input[type=range]{flex:1 1 100%;min-width:0}
+  .ctl-row .val{min-width:70px;font-size:14px;margin-left:auto;text-align:right}
+  .seg button{padding:7px 10px;font-size:12px}
+  /* 频谱图紧凑化；探针读数固定在底部居中 */
+  .spectrum{padding-bottom:26px}
+  .spec-zones{height:54px}
+  .z{font-size:12px;padding:0 6px}
+  .z i{display:none}
+  .sb{font-size:10px}
+  .sb-alpha span{left:calc(100% + 4px);font-size:10px}
+  .probe-read{display:none}
+  .spectrum.dragging .probe-read{display:block;position:fixed;left:50%;top:auto;bottom:86px;transform:translateX(-50%);max-width:92vw;white-space:normal;text-align:center;z-index:58;font-size:12px}
+  /* 步骤卡与公式 */
+  .step{padding:16px 14px 14px 56px}
+  .step::before{left:10px;top:16px;width:32px;height:32px;font-size:15px}
+  .step h4{font-size:17px}
+  .frm{font-size:16px;padding:9px 12px}
+  .frm.big{font-size:16px}
+  .quote,.note-mso,.qa{padding:14px 16px}
+  .marginnote{padding:12px 14px;font-size:15px}
+  .bigconcept{font-size:22px}
+  .story-page{padding:18px 16px;font-size:15px}
+  /* 插图文字放大（SVG 随宽度缩放） */
+  .fork-svg text{font-size:19px}
+  .twosines{gap:10px}
+  /* 发生器 */
+  .player{gap:14px}
+  .diffbox{font-size:16px}
+  #scopeCv{height:160px}
+  .hp-warn{font-size:14.5px;padding:10px 14px}
+  /* 底部控件避让 */
+  .dock{left:12px;bottom:12px}
+  #pill{bottom:66px;font-size:11px;max-width:94vw;padding:7px 12px}
+  footer{padding:36px 16px 132px}
+  .closing{font-size:17px}
+  .closing .hl-o{font-size:18px}
+  .tscroll{margin:20px -2px;-webkit-overflow-scrolling:touch}
+  table.cmp{font-size:13.5px}
+  .cmp th,.cmp td{padding:9px 10px}
+  .cmp th{font-size:15px}
+  .next-btn{margin-top:32px;font-size:13px;padding:8px 20px}
+}
+@media(max-width:400px){
+  .alpha-line .glyph{font-size:58px}
+  .alpha-line .word{font-size:27px}
+  .hero-arrow{width:42px}
+  .bands{gap:6px}
+  .band{font-size:10.5px;padding:2px 7px}
+}
 
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
@@ -680,6 +762,7 @@ footer p b{color:var(--text-2);font-weight:500}
     <p>参考文献：Dove, H. W. (1839). <i>Repertorium der Physik</i>.　Oster, G. (1973). Auditory beats in the brain. <i>Scientific American</i>.</p>
     <p>本页为科普演示，不构成医疗建议；音频请以舒适音量聆听。θ 波频段（4–8Hz）为原视频未写完部分的通用补充。</p>
     <p style="margin-top:14px"><a href="#hero" class="btn small">回到顶部 ↑</a></p>
+      <p id="buildTag">build 2026-12-22</p>
   </div>
 </footer>
 
@@ -1490,10 +1573,12 @@ spec.set(10);
     var x=clamp((e.clientX-r.left)/r.width,.02,.98);
     spec.set(Math.pow(10,x*5));
   }
-  spec.el.addEventListener('pointerdown',function(e){dragging=true;spec.el.setPointerCapture(e.pointerId);move(e);});
+  spec.el.addEventListener('pointerdown',function(e){dragging=true;spec.el.classList.add('dragging');spec.el.setPointerCapture(e.pointerId);move(e);});
   spec.el.addEventListener('pointermove',function(e){if(dragging)move(e);});
-  spec.el.addEventListener('pointerup',function(){dragging=false;});
-  spec.el.addEventListener('pointercancel',function(){dragging=false;});
+  var dragHideT;
+  function endDrag(){dragging=false;clearTimeout(dragHideT);dragHideT=setTimeout(function(){spec.el.classList.remove('dragging');},1200);}   // 手机端：读数仅在拖动时显示
+  spec.el.addEventListener('pointerup',endDrag);
+  spec.el.addEventListener('pointercancel',endDrag);
 })();
 
 /* ============ 05 音叉实验 ============ */
@@ -1773,17 +1858,18 @@ var iso={
     var f=fitCanvas(this.cv),ctx=f.ctx,W=f.W,H=f.H;
     ctx.clearRect(0,0,W,H);
     var T=.2,t0=now*.13,lh=H/3,fc=this.fc,fm=this.fm;
+    var narrow=W<560;
     var lanes=[
-      {label:'① 载波 sin(2π·'+fc+'·t)',color:BLUE,width:1.6,
+      {label:narrow?('① 载波 '+fc+' Hz'):('① 载波 sin(2π·'+fc+'·t)'),color:BLUE,width:1.6,
        fn:function(t){return Math.sin(TAU*fc*t);}},
-      {label:'② 方波 Square(2π·'+fm+'·t) —— 只有 1（全开）和 0（全关）',color:ORANGE,width:1.8,
+      {label:narrow?('② 方波 '+fm+' Hz（1 全开 / 0 全关）'):('② 方波 Square(2π·'+fm+'·t) —— 只有 1（全开）和 0（全关）'),color:ORANGE,width:1.8,
        fn:function(t){return Math.sin(TAU*fm*t)>0?1:-1;}},
-      {label:'③ 相乘 = 一串「波包」（等时音）',color:INK,width:2.2,
+      {label:narrow?'③ 相乘 = 等时音':'③ 相乘 = 一串「波包」（等时音）',color:INK,width:2.2,
        fn:function(t){return (Math.sin(TAU*fm*t)>0?1:0)*Math.sin(TAU*fc*t);}}
     ];
     for(var i=0;i<lanes.length;i++){
       var L=lanes[i],y=lh*i+lh/2+8;
-      ctx.font='13.5px '+KAI;ctx.fillStyle=i===2?INK:INK2;ctx.textAlign='left';
+      ctx.font=(narrow?'12px ':'13.5px ')+KAI;ctx.fillStyle=i===2?INK:INK2;ctx.textAlign='left';
       ctx.fillText(L.label,12,lh*i+18);
       ctx.strokeStyle='rgba(236,231,217,.1)';ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
